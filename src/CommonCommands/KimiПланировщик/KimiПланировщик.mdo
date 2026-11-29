@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonCommand xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="645e6f73-43fe-479b-a5cb-66efd2521670">
+  <name>KimiПланировщик</name>
+  <synonym>
+    <key>ru</key>
+    <value>Планировщик задач Kimi</value>
+  </synonym>
+  <group>NavigationPanelOrdinary</group>
+  <commandParameterType/>
+  <representation>Auto</representation>
+  <toolTip>
+    <key>ru</key>
+    <value>Открывает планировщик фоновых задач: регламентные задания по расписанию дёргают MCP-инструменты (сбор данных, сохранение, чтение накопленного), журнал запусков и агрегированный отчёт за период</value>
+  </toolTip>
+</mdclass:CommonCommand>

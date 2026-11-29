@@ -54,13 +54,17 @@
   <commonModules>CommonModule.KimiМоделиСервер</commonModules>
   <commonModules>CommonModule.KimiПамятьСервер</commonModules>
   <commonModules>CommonModule.KimiПерсонализацияСервер</commonModules>
+  <commonModules>CommonModule.KimiПланировщикСервер</commonModules>
   <commonModules>CommonModule.KimiРассуждениеСервер</commonModules>
   <commonModules>CommonModule.KimiСостояниеЗадачиСервер</commonModules>
   <commonModules>CommonModule.KimiТемператураСервер</commonModules>
   <commonModules>CommonModule.KimiТокеныСервер</commonModules>
   <commonModules>CommonModule.KimiЧатыАгентаСервер</commonModules>
+  <scheduledJobs>ScheduledJob.KimiПланировщикСборДанных</scheduledJobs>
+  <scheduledJobs>ScheduledJob.KimiПланировщикСборОтчета</scheduledJobs>
   <commonCommands>CommonCommand.KimiАгент</commonCommands>
   <commonCommands>CommonCommand.KimiМодели</commonCommands>
+  <commonCommands>CommonCommand.KimiПланировщик</commonCommands>
   <commonCommands>CommonCommand.KimiРассуждение</commonCommands>
   <commonCommands>CommonCommand.KimiТемпература</commonCommands>
   <commonCommands>CommonCommand.KimiЧат</commonCommands>
@@ -83,9 +87,11 @@
   <reports>Report.KimiРезультатыРассуждений</reports>
   <dataProcessors>DataProcessor.KimiАгент</dataProcessors>
   <dataProcessors>DataProcessor.KimiМодели</dataProcessors>
+  <dataProcessors>DataProcessor.KimiПланировщик</dataProcessors>
   <dataProcessors>DataProcessor.KimiРассуждение</dataProcessors>
   <dataProcessors>DataProcessor.KimiТемпература</dataProcessors>
   <dataProcessors>DataProcessor.KimiЧат</dataProcessors>
+  <informationRegisters>InformationRegister.KimiЖурналПланировщика</informationRegisters>
   <informationRegisters>InformationRegister.РезультатыМоделейKimi</informationRegisters>
   <informationRegisters>InformationRegister.РезультатыРассужденийKimi</informationRegisters>
   <informationRegisters>InformationRegister.РезультатыТемпературыKimi</informationRegisters>

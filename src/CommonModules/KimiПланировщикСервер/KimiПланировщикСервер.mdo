@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="06792d9e-83f0-468b-b43f-64c31c90fc8d">
+  <name>KimiПланировщикСервер</name>
+  <synonym>
+    <key>ru</key>
+    <value>Планировщик Kimi сервер</value>
+  </synonym>
+  <comment>Планировщик и фоновые задачи (День 18): обработчики регламентных заданий сбора данных и отчёта, вызовы MCP-инструментов weather_collect/metrics_store/metrics_read по расписанию без участия пользователя, журнал запусков (регистр KimiЖурналПланировщика), агрегированный отчёт за период с опциональной LLM-сводкой, управление расписанием регламентных заданий с формы</comment>
+  <server>true</server>
+  <serverCall>true</serverCall>
+</mdclass:CommonModule>

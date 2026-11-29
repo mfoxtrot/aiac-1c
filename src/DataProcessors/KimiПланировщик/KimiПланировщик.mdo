@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:DataProcessor xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="758b287f-5368-4fb7-abcb-4a9a0eb70ff1">
+  <producedTypes>
+    <objectType typeId="3a99a3b9-3e7f-4e44-8269-878807263bcb" valueTypeId="138668cb-d49e-4b26-b913-e7c36446fabf"/>
+    <managerType typeId="fe8a415d-413c-4849-8fbb-529fa7a371de" valueTypeId="449e4fac-8864-4343-b3c5-cf4a66bb925c"/>
+  </producedTypes>
+  <name>KimiПланировщик</name>
+  <synonym>
+    <key>ru</key>
+    <value>Планировщик задач Kimi</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <defaultForm>DataProcessor.KimiПланировщик.Form.ФормаПланировщика</defaultForm>
+  <forms uuid="58df1f7a-0a8e-404d-bb32-944197a2d8aa">
+    <name>ФормаПланировщика</name>
+    <synonym>
+      <key>ru</key>
+      <value>Форма планировщика</value>
+    </synonym>
+    <usePurposes>PersonalComputer</usePurposes>
+  </forms>
+</mdclass:DataProcessor>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:ScheduledJob xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="287ddcc0-1180-456d-b3b5-892c3d51e283">
+  <name>KimiПланировщикСборДанных</name>
+  <synonym>
+    <key>ru</key>
+    <value>Планировщик Kimi: сбор данных</value>
+  </synonym>
+  <comment>День 18: тик планировщика — сбор метрик погоды через MCP-инструменты weather_collect и metrics_store с записью результата в журнал KimiЖурналПланировщика. Расписание назначается кодом при включении планировщика с формы</comment>
+  <methodName>CommonModule.KimiПланировщикСервер.ВыполнитьСборДанныхПоРасписанию</methodName>
+  <description>Сбор данных планировщика Kimi (MCP, День 18)</description>
+  <key></key>
+  <use>false</use>
+  <predefined>true</predefined>
+  <restartCountOnFailure>0</restartCountOnFailure>
+  <restartIntervalOnFailure>0</restartIntervalOnFailure>
+</mdclass:ScheduledJob>
