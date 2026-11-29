@@ -8787,6 +8787,32 @@
             <placementArea>UserCmds</placementArea>
             <representationInContextMenu>Auto</representationInContextMenu>
           </items>
+          <items xsi:type="form:Button">
+            <name>ДемоСвойMCPСерверКнопка</name>
+            <id>1024</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <skipOnInput>false</skipOnInput>
+            <extendedTooltip>
+              <name>ДемоСвойMCPСерверКнопкаРасширеннаяПодсказка</name>
+              <id>1025</id>
+              <type>Label</type>
+              <autoMaxWidth>true</autoMaxWidth>
+              <autoMaxHeight>true</autoMaxHeight>
+              <extInfo xsi:type="form:LabelDecorationExtInfo">
+                <horizontalAlign>Left</horizontalAlign>
+              </extInfo>
+            </extendedTooltip>
+            <commandName>Form.Command.ДемоСвойMCPСервер</commandName>
+            <representation>Auto</representation>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <placementArea>UserCmds</placementArea>
+            <representationInContextMenu>Auto</representationInContextMenu>
+          </items>
           <visible>true</visible>
           <enabled>true</enabled>
           <userVisible>
@@ -13291,6 +13317,27 @@
     <action xsi:type="form:FormCommandHandlerContainer">
       <handler>
         <name>ДемоЛокальныйИMCP</name>
+      </handler>
+    </action>
+    <currentRowUse>DontUse</currentRowUse>
+  </formCommands>
+  <formCommands>
+    <name>ДемоСвойMCPСервер</name>
+    <title>
+      <key>ru</key>
+      <value>Демо: свой сервер (задачи)</value>
+    </title>
+    <id>49</id>
+    <toolTip>
+      <key>ru</key>
+      <value>Проверочный сценарий Дня 17: вопрос, который решается только инструментами нашего MCP-сервера (Python + JSONPlaceholder, папка mcp-server): модель вызывает mcp__tasks_find и mcp__tasks_get, результат возвращается модели и используется в ответе; тело запроса к модели печатается в окно сообщений</value>
+    </toolTip>
+    <use>
+      <common>true</common>
+    </use>
+    <action xsi:type="form:FormCommandHandlerContainer">
+      <handler>
+        <name>ДемоСвойMCPСервер</name>
       </handler>
     </action>
     <currentRowUse>DontUse</currentRowUse>
