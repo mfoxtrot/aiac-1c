@@ -494,6 +494,23 @@ src/
   колонок обеих сторон (скриптово: `СтрокаРеестра.X` против `<columns>`); при
   расхождении переименовываем колонку формы (и элемент + dataPath + клиентский
   код) к общему имени контракта.
+- **Группа формы — свойства только в `extInfo UsualGroupExtInfo` + обязательный
+  `<type>UsualGroup</type>` (hotfix 2 при приёмке Дня 18):** структура
+  FormGroup — name, id, вложенные items, visible/enabled/userVisible, title,
+  extendedTooltip, **`<type>UsualGroup</type>`**, затем
+  `<extInfo xsi:type="form:UsualGroupExtInfo">` с `<group>Vertical|Horizontal
+  </group>` и настройками (representation/showLeftMargin/united/showTitle/
+  throughAlign/currentRowUse, у сворачиваемых — behavior/collapsed/
+  controlRepresentation). Свойства, записанные ПРЯМЫМИ детьми FormGroup
+  (`<group>`, `<behavior>`, `<representation>`… вне extInfo) и/или пропущенный
+  `<type>UsualGroup</type>` платформа при загрузке формы в базу молча
+  отбрасывает — **форма открывается полностью пустой, без ошибок** (ни
+  компиляции, ни сообщений при обновлении). Диагностика: сравнение структуры
+  групп с эталоном (форма агента); скриптовый контроль: число
+  `form:FormGroup` == числу `<type>UsualGroup</type>` == числу
+  `UsualGroupExtInfo`, отсутствие `<group>`/`behavior`/`showTitle` вне
+  extInfo-блоков. Эталон горизонтальной группы — форма KimiТемпература
+  (ГруппаКнопок), сворачиваемой — форма агента.
 - **Таблица формы — отдельный вид элемента: `<items xsi:type="form:Table">`**
   (НЕ `FormField` с `<type>Table</type>`). У Table нет `<type>`-ребёнка и своего
   extInfo — настройки (header, heightInTableRows, borderColor и т.п.) идут прямыми
