@@ -1,3 +1,5 @@
 # Накопитель телеметрии MCP-сервера (День 18): данные, не код — в репозиторий не коммитим
 mcp-server/data/
+# Файлы результатов пайплайна search→summarize→saveToFile (День 19) — тоже данные
+mcp-server/output/
 __pycache__/
