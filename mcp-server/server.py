@@ -42,6 +42,20 @@ KimiПланировщикСервер вызывает их напрямую ч
   * metrics_read — инструмент чтения накопленного за период: агрегаты
     (count/avg/min/max) по всем записям периода + список замеров.
 
+День 19 (композиция MCP-инструментов) добавляет пайплайн из трёх инструментов,
+который агент 1С выполняет цепочкой через function calling (модель сама
+передаёт результат каждого шага следующему):
+
+  * search — инструмент получения данных: поиск постов блога в JSONPlaceholder
+    (/posts) по подстроке; возвращает чистый JSON {query, count, items} — его
+    строкой передают в summarize как есть;
+  * summarize — инструмент обработки: извлекательная суммаризация кодом
+    сервера (частотный анализ слов, топ-N предложений); пустой вход — ошибка
+    (кодовая защита от обработки пустых данных), параметр simulate_error —
+    учебная поломка шага;
+  * saveToFile — инструмент сохранения: пишет текст в файл в папке output/
+    рядом с сервером; пустой content — ошибка; возвращает {file, bytes, path}.
+
 Запуск (Python 3.10+, сторонних зависимостей нет):
 
   python server.py [--host 127.0.0.1] [--port 8000]
@@ -54,6 +68,7 @@ import argparse
 import json
 import logging
 import os
+import re
 import sqlite3
 import urllib.error
 import urllib.request
@@ -62,7 +77,7 @@ from datetime import datetime, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 PROTOCOL_VERSION = "2025-06-18"
-SERVER_INFO = {"name": "tasks-mcp-jsonplaceholder", "version": "1.1.0"}
+SERVER_INFO = {"name": "tasks-mcp-jsonplaceholder", "version": "1.2.0"}
 
 API_BASE = "https://jsonplaceholder.typicode.com"
 API_TIMEOUT = 30  # секунд на один вызов внешнего API
@@ -73,6 +88,25 @@ DEFAULT_LATITUDE = 55.75    # Москва
 DEFAULT_LONGITUDE = 37.62
 DB_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 DB_PATH = os.path.join(DB_DIR, "telemetry.db")
+
+# День 19: пайплайн search → summarize → saveToFile — папка результатов.
+OUTPUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
+
+# Стоп-слова английского для извлекательной суммаризации (посты JSONPlaceholder
+# на английском): служебные слова не участвуют в скоринге предложений.
+STOP_WORDS = set(
+    "the a an and or but if then else when at by for with about into through "
+    "during before after above below to from up down in out on off over under "
+    "again further once here there all any both each few more most other some "
+    "such no nor not only own same so than too very can will just should now "
+    "i me my we our you your he him his she her it its they them their this "
+    "that these those am is are was were be been being have has had having do "
+    "does did doing would could as of".split()
+)
+
+# Имя файла для saveToFile: без пути и обходов каталога (учебный сервер не
+# должен писать за пределы своей папки output/).
+FILENAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$")
 
 # Реестр инструментов сервера: имя, описание и JSON Schema входных параметров —
 # именно этот блок отдаётся клиенту методом tools/list и дальше почти 1:1
@@ -212,6 +246,100 @@ TOOLS = [
         "inputSchema": {
             "type": "object",
             "properties": {},
+        },
+    },
+    {
+        "name": "search",
+        "description": (
+            "Инструмент получения данных (День 19, шаг 1 пайплайна): поиск "
+            "постов блога в JSONPlaceholder (/posts) по подстроке в заголовке "
+            "или тексте. Возвращает чистый JSON {query, count, items:[{id, "
+            "title, body}]} — его строкой передавайте в summarize как "
+            "items_json. Если count = 0 (ничего не найдено), шаги summarize "
+            "и saveToFile вызывать не нужно."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {
+                    "type": "string",
+                    "description": "Подстрока поиска в заголовке и тексте поста (регистронезависимо), например molestiae.",
+                },
+                "user_id": {
+                    "type": "integer",
+                    "description": "Номер автора (userId); если не задан — посты всех авторов.",
+                },
+                "limit": {
+                    "type": "integer",
+                    "description": "Максимум постов в items (1-20, по умолчанию 5); count всегда полный.",
+                    "default": 5,
+                    "minimum": 1,
+                    "maximum": 20,
+                },
+            },
+            "required": ["query"],
+        },
+    },
+    {
+        "name": "summarize",
+        "description": (
+            "Инструмент обработки (День 19, шаг 2 пайплайна): строит выдержку "
+            "из постов, найденных search (извлекательная суммаризация кодом "
+            "сервера: частотный анализ слов, топ-N предложений в исходном "
+            "порядке). Принимает items_json — JSON-строку результата search "
+            "как есть. Пустой вход (items = []) — ошибка: не вызывайте этот "
+            "инструмент на пустых данных. Возвращает JSON {summary, "
+            "sentences_used, source_items}."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "items_json": {
+                    "type": "string",
+                    "description": "JSON-строка результата search как есть (объект с полем items).",
+                },
+                "max_sentences": {
+                    "type": "integer",
+                    "description": "Сколько предложений включить в выдержку (1-10, по умолчанию 4).",
+                    "default": 4,
+                    "minimum": 1,
+                    "maximum": 10,
+                },
+                "simulate_error": {
+                    "type": "boolean",
+                    "description": (
+                        "Учебная поломка (День 19): true — инструмент возвращает "
+                        "ошибку, не выполняя обработку. Выставляйте только когда "
+                        "пользователь явно просит смоделировать сбой шага."
+                    ),
+                    "default": False,
+                },
+            },
+            "required": ["items_json"],
+        },
+    },
+    {
+        "name": "saveToFile",
+        "description": (
+            "Инструмент сохранения (День 19, шаг 3 пайплайна): сохраняет текст "
+            "(например, выдержку из summarize) в файл в папке output/ рядом с "
+            "сервером. Возвращает JSON {file, bytes, path}. Пустой content — "
+            "ошибка: сохранять нечего, не вызывайте этот инструмент на пустых "
+            "данных."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "filename": {
+                    "type": "string",
+                    "description": "Имя файла без пути (латиница, цифры, '.', '_', '-'), например pipeline_summary.txt.",
+                },
+                "content": {
+                    "type": "string",
+                    "description": "Текст для сохранения (непустой).",
+                },
+            },
+            "required": ["filename", "content"],
         },
     },
 ]
@@ -438,6 +566,132 @@ def tool_metrics_clear(arguments):
     return "Накопитель очищен: удалено %d записей." % total
 
 
+# --- День 19: композиция инструментов (пайплайн search → summarize → saveToFile) ---
+
+def tool_search(arguments):
+    """Инструмент search: поиск постов /posts по подстроке, чистый JSON.
+
+    Строка результата — одновременно items_json для summarize: агент передаёт
+    её без разбора (получение и обработка — разные инструменты, как в Дне 18).
+    """
+    query = (arguments.get("query") or "").strip()
+    if not query:
+        raise ToolError("параметр query обязателен и не должен быть пустым")
+    user_id = arguments.get("user_id")
+    needle = query.lower()
+    try:
+        limit = int(arguments.get("limit") or 5)
+    except (TypeError, ValueError):
+        raise ToolError("параметр limit должен быть целым числом")
+    limit = max(1, min(20, limit))
+
+    posts = api_get("/posts")
+    found = [
+        post for post in posts
+        if (user_id is None or post.get("userId") == user_id)
+        and (needle in post.get("title", "").lower()
+             or needle in post.get("body", "").lower())
+    ]
+
+    items = [{"id": post["id"], "title": post["title"], "body": post["body"]}
+             for post in found[:limit]]
+    result = {"query": query, "count": len(found), "shown": len(items), "items": items}
+    if not items:
+        # Честная пометка для модели: пустой результат — не ошибка, но
+        # продолжать пайплайн нечем (правило цепочки из системного промпта).
+        result["note"] = ("ничего не найдено — шаги summarize и saveToFile "
+                          "вызывать не нужно")
+    logging.info("search '%s': найдено %d, показано %d", query, len(found), len(items))
+    return json.dumps(result, ensure_ascii=False)
+
+
+def split_sentences(text):
+    """Разбивает текст на предложения (эвристика: ., !, ? + пробел/перевод строки)."""
+    parts = re.split(r"(?<=[.!?])\s+|\n+", text)
+    return [part.strip() for part in parts if part.strip()]
+
+
+def extractive_summary(items, max_sentences):
+    """Извлекательная суммаризация кодом сервера: предложения скорятся суммой
+    частот значимых слов (без стоп-слов), нормированной на длину; топ-N
+    предложений возвращаются в исходном порядке. Детерминированно: одинаковый
+    вход даёт одинаковую выдержку — проверки дня воспроизводимы."""
+    sentences = []
+    for item in items:
+        sentences.extend(split_sentences("%s. %s" % (item.get("title", ""), item.get("body", ""))))
+
+    frequencies = {}
+    for sentence in sentences:
+        for word in re.findall(r"[a-zA-Z']+", sentence.lower()):
+            if word not in STOP_WORDS:
+                frequencies[word] = frequencies.get(word, 0) + 1
+
+    scored = []
+    for position, sentence in enumerate(sentences):
+        words = [word for word in re.findall(r"[a-zA-Z']+", sentence.lower())
+                 if word not in STOP_WORDS]
+        if not words:
+            continue
+        score = sum(frequencies[word] for word in words) / (len(words) ** 0.5)
+        scored.append((score, position, sentence))
+
+    top = sorted(scored, key=lambda entry: (-entry[0], entry[1]))[:max_sentences]
+    top.sort(key=lambda entry: entry[1])
+    return " ".join(sentence for _, _, sentence in top), len(top)
+
+
+def tool_summarize(arguments):
+    """Инструмент summarize: выдержка из результата search (обработка кодом)."""
+    if arguments.get("simulate_error") is True:
+        raise ToolError("смоделированная ошибка обработки (simulate_error=true): "
+                        "шаг summarize намеренно сломан для проверки цепочки")
+    items_json = arguments.get("items_json")
+    if not isinstance(items_json, str) or not items_json.strip():
+        raise ToolError("параметр items_json обязателен (JSON-строка результата search)")
+    try:
+        data = json.loads(items_json)
+    except ValueError:
+        raise ToolError("items_json — не JSON; передайте строку из search как есть")
+    if not isinstance(data, dict) or not isinstance(data.get("items"), list):
+        raise ToolError("в items_json нет массива items — это не результат search")
+    items = data["items"]
+    if not items:
+        raise ToolError("вход пуст (items = []): нечего суммаризировать — при пустом "
+                        "поиске шаги summarize и saveToFile вызывать не нужно")
+    try:
+        max_sentences = int(arguments.get("max_sentences") or 4)
+    except (TypeError, ValueError):
+        raise ToolError("параметр max_sentences должен быть целым числом")
+    max_sentences = max(1, min(10, max_sentences))
+
+    summary, used = extractive_summary(items, max_sentences)
+    logging.info("summarize: %d постов → %d предложений", len(items), used)
+    return json.dumps({"summary": summary, "sentences_used": used,
+                       "source_items": len(items)}, ensure_ascii=False)
+
+
+def tool_save_to_file(arguments):
+    """Инструмент saveToFile: сохранение текста в файл в папке output/."""
+    filename = (arguments.get("filename") or "").strip()
+    if not FILENAME_RE.match(filename) or ".." in filename:
+        raise ToolError("недопустимое имя файла: только латиница, цифры, '.', '_', '-', "
+                        "без пути и '..', начинать с буквы или цифры "
+                        "(например, pipeline_summary.txt)")
+    content = arguments.get("content")
+    if not isinstance(content, str) or not content.strip():
+        raise ToolError("параметр content пуст — сохранять нечего; при пустом "
+                        "результате предыдущих шагов saveToFile вызывать не нужно")
+
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    path = os.path.join(OUTPUT_DIR, filename)
+    with open(path, "w", encoding="utf-8") as output_file:
+        output_file.write(content)
+    size = os.path.getsize(path)
+    logging.info("файл сохранён: %s (%d байт)", path, size)
+    return json.dumps({"file": filename, "bytes": size, "path": path},
+                      ensure_ascii=False)
+
+
 TOOL_HANDLERS = {
     "tasks_find": tool_tasks_find,
     "tasks_get": tool_tasks_get,
@@ -445,6 +699,9 @@ TOOL_HANDLERS = {
     "metrics_store": tool_metrics_store,
     "metrics_read": tool_metrics_read,
     "metrics_clear": tool_metrics_clear,
+    "search": tool_search,
+    "summarize": tool_summarize,
+    "saveToFile": tool_save_to_file,
 }
 
 
@@ -578,7 +835,7 @@ class McpRequestHandler(BaseHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="MCP-сервер «Трекер задач» (JSONPlaceholder) + телеметрия планировщика (Open-Meteo/SQLite), Дни 17-18")
+        description="MCP-сервер «Трекер задач» (JSONPlaceholder) + телеметрия планировщика (Open-Meteo/SQLite) + пайплайн search→summarize→saveToFile, Дни 17-19")
     parser.add_argument("--host", default="127.0.0.1",
                         help="адрес привязки (по умолчанию 127.0.0.1)")
     parser.add_argument("--port", type=int, default=8000,
