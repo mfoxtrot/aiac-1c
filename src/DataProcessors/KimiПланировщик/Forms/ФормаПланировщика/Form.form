@@ -70,6 +70,10 @@
         <dataPath xsi:type="form:DataPath">
           <segments>ИнтервалСбораСек</segments>
         </dataPath>
+        <handlers>
+          <event>OnChange</event>
+          <name>ИнтервалСбораСекПриИзменении</name>
+        </handlers>
         <extendedTooltip>
           <name>ИнтервалСбораСекРасширеннаяПодсказка</name>
           <id>8</id>
@@ -844,7 +848,7 @@
     </userVisible>
     <title>
       <key>ru</key>
-      <value>Запуски — журнал (обновляется автоматически каждые 30 с)</value>
+      <value>Запуски — журнал (автообновление с периодом сбора данных)</value>
     </title>
     <extendedTooltip>
       <name>ГруппаЗапускиРасширеннаяПодсказка</name>
