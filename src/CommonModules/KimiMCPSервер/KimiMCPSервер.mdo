@@ -5,6 +5,6 @@
     <key>ru</key>
     <value>MCP сервер Kimi</value>
   </synonym>
-  <comment>Клиент MCP (Model Context Protocol) для агента (День 16): транспорт Streamable HTTP (JSON-RPC 2.0, спецификация 2025-06-18), методы initialize/tools/list/tools/call, подмена сессии по заголовку Mcp-Session-Id, маппинг схем инструментов MCP в параметр tools запроса к модели (префикс имён mcp__), выполнение вызовов через внешний MCP-сервер (эталон — GitHub MCP с Bearer-токеном)</comment>
+  <comment>Клиент MCP (Model Context Protocol) для агента (День 16): транспорт Streamable HTTP (JSON-RPC 2.0, спецификация 2025-06-18), методы initialize/tools/list/tools/call, подмена сессии по заголовку Mcp-Session-Id, маппинг схем инструментов MCP в параметр tools запроса к модели (префикс имён mcp__), выполнение вызовов через внешний MCP-сервер (эталон — GitHub MCP с Bearer-токеном). День 20: транспорт параметризован подключением (адрес+токен) — оркестрация нескольких серверов ведётся в KimiMCPОркестрацияСервер; без параметра поведение прежнее (один сервер из констант)</comment>
   <server>true</server>
 </mdclass:CommonModule>

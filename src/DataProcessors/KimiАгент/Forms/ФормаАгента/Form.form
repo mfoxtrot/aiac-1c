@@ -9348,6 +9348,916 @@
             <textEdit>true</textEdit>
           </extInfo>
         </items>
+        <items xsi:type="form:FormGroup">
+          <name>ГруппаОркестрацияMCP</name>
+          <id>1100</id>
+          <items xsi:type="form:Table">
+            <name>McpСерверыТаблица</name>
+            <id>1101</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <dataPath xsi:type="form:DataPath">
+              <segments>McpСерверыТаблица</segments>
+            </dataPath>
+            <titleLocation>Top</titleLocation>
+          <toolTip>
+            <key>ru</key>
+            <value>Реестр MCP-серверов оркестрации: имя (namespace), адрес, включение и основной сервер. Токен выбранной строки редактируется полем ниже; состав сохраняется кнопкой «Сохранить серверы». Пустая таблица = режим совместимости Дней 16–19 (один сервер из констант)</value>
+          </toolTip>
+          <handlers>
+            <event>OnActivateRow</event>
+            <name>McpСерверыТаблицаПриАктивацииСтроки</name>
+          </handlers>
+          <extendedTooltip>
+            <name>McpСерверыТаблицаРасширеннаяПодсказка</name>
+            <id>1102</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>McpСерверыТаблицаКонтекстноеМеню</name>
+            <id>1103</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+          <items xsi:type="form:FormField">
+            <name>McpСерверыИмя</name>
+            <id>1104</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <dataPath xsi:type="form:DataPath">
+              <segments>McpСерверыТаблица.Имя</segments>
+            </dataPath>
+          <toolTip>
+            <key>ru</key>
+            <value>Имя сервера — namespace инструментов: полное имя mcp__&lt;сервер&gt;__&lt;инструмент&gt; (латиница в нижнем регистре, цифры, подчёркивание)</value>
+          </toolTip>
+          <extendedTooltip>
+            <name>McpСерверыИмяРасширеннаяПодсказка</name>
+            <id>1105</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>McpСерверыИмяКонтекстноеМеню</name>
+            <id>1106</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+            <type>InputField</type>
+            <editMode>Enter</editMode>
+            <showInHeader>true</showInHeader>
+            <headerHorizontalAlign>Left</headerHorizontalAlign>
+            <extInfo xsi:type="form:InputFieldExtInfo">
+              <width>12</width>
+              <maxWidth>12</maxWidth>
+              <autoMaxHeight>true</autoMaxHeight>
+              <wrap>true</wrap>
+              <chooseType>true</chooseType>
+              <typeDomainEnabled>true</typeDomainEnabled>
+              <textEdit>true</textEdit>
+            </extInfo>
+          </items>
+          <items xsi:type="form:FormField">
+            <name>McpСерверыАдрес</name>
+            <id>1107</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <dataPath xsi:type="form:DataPath">
+              <segments>McpСерверыТаблица.Адрес</segments>
+            </dataPath>
+          <toolTip>
+            <key>ru</key>
+            <value>Endpoint MCP-сервера по транспорту Streamable HTTP</value>
+          </toolTip>
+          <extendedTooltip>
+            <name>McpСерверыАдресРасширеннаяПодсказка</name>
+            <id>1108</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>McpСерверыАдресКонтекстноеМеню</name>
+            <id>1109</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+            <type>InputField</type>
+            <editMode>Enter</editMode>
+            <showInHeader>true</showInHeader>
+            <headerHorizontalAlign>Left</headerHorizontalAlign>
+            <extInfo xsi:type="form:InputFieldExtInfo">
+              <width>30</width>
+              <maxWidth>30</maxWidth>
+              <autoMaxHeight>true</autoMaxHeight>
+              <wrap>true</wrap>
+              <chooseType>true</chooseType>
+              <typeDomainEnabled>true</typeDomainEnabled>
+              <textEdit>true</textEdit>
+            </extInfo>
+          </items>
+          <items xsi:type="form:FormField">
+            <name>McpСерверыВключен</name>
+            <id>1110</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <dataPath xsi:type="form:DataPath">
+              <segments>McpСерверыТаблица.Включен</segments>
+            </dataPath>
+          <toolTip>
+            <key>ru</key>
+            <value>Только включённые серверы участвуют в оркестрации</value>
+          </toolTip>
+          <extendedTooltip>
+            <name>McpСерверыВключенРасширеннаяПодсказка</name>
+            <id>1111</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>McpСерверыВключенКонтекстноеМеню</name>
+            <id>1112</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+            <type>CheckBoxField</type>
+            <editMode>Enter</editMode>
+            <showInHeader>true</showInHeader>
+            <headerHorizontalAlign>Left</headerHorizontalAlign>
+            <extInfo xsi:type="form:CheckBoxFieldExtInfo"/>
+          </items>
+          <items xsi:type="form:FormField">
+            <name>McpСерверыОсновной</name>
+            <id>1113</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <dataPath xsi:type="form:DataPath">
+              <segments>McpСерверыТаблица.Основной</segments>
+            </dataPath>
+          <toolTip>
+            <key>ru</key>
+            <value>Основной сервер принимает вызовы со старыми именами без namespace (Дни 16–19, планировщик Дня 18); основной — один</value>
+          </toolTip>
+          <extendedTooltip>
+            <name>McpСерверыОсновнойРасширеннаяПодсказка</name>
+            <id>1114</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>McpСерверыОсновнойКонтекстноеМеню</name>
+            <id>1115</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+            <type>CheckBoxField</type>
+            <editMode>Enter</editMode>
+            <showInHeader>true</showInHeader>
+            <headerHorizontalAlign>Left</headerHorizontalAlign>
+            <extInfo xsi:type="form:CheckBoxFieldExtInfo"/>
+          </items>
+          <items xsi:type="form:FormField">
+            <name>McpСерверыСтатус</name>
+            <id>1116</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <dataPath xsi:type="form:DataPath">
+              <segments>McpСерверыТаблица.Статус</segments>
+            </dataPath>
+          <toolTip>
+            <key>ru</key>
+            <value>Статус последней проверки соединения (кнопка «Проверить все соединения»)</value>
+          </toolTip>
+          <extendedTooltip>
+            <name>McpСерверыСтатусРасширеннаяПодсказка</name>
+            <id>1117</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>McpСерверыСтатусКонтекстноеМеню</name>
+            <id>1118</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+          <readOnly>true</readOnly>
+            <type>InputField</type>
+            <editMode>Enter</editMode>
+            <showInHeader>true</showInHeader>
+            <headerHorizontalAlign>Left</headerHorizontalAlign>
+            <extInfo xsi:type="form:InputFieldExtInfo">
+              <width>12</width>
+              <maxWidth>12</maxWidth>
+              <autoMaxHeight>true</autoMaxHeight>
+              <wrap>true</wrap>
+              <chooseType>true</chooseType>
+              <typeDomainEnabled>true</typeDomainEnabled>
+              <textEdit>true</textEdit>
+            </extInfo>
+          </items>
+          <items xsi:type="form:FormField">
+            <name>McpСерверыЧислоИнструментов</name>
+            <id>1119</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <dataPath xsi:type="form:DataPath">
+              <segments>McpСерверыТаблица.ЧислоИнструментов</segments>
+            </dataPath>
+          <toolTip>
+            <key>ru</key>
+            <value>Сколько инструментов вернул сервер на tools/list</value>
+          </toolTip>
+          <extendedTooltip>
+            <name>McpСерверыЧислоИнструментовРасширеннаяПодсказка</name>
+            <id>1120</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>McpСерверыЧислоИнструментовКонтекстноеМеню</name>
+            <id>1121</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+          <readOnly>true</readOnly>
+            <type>InputField</type>
+            <editMode>Enter</editMode>
+            <showInHeader>true</showInHeader>
+            <headerHorizontalAlign>Left</headerHorizontalAlign>
+            <extInfo xsi:type="form:InputFieldExtInfo">
+              <width>10</width>
+              <maxWidth>10</maxWidth>
+              <autoMaxHeight>true</autoMaxHeight>
+              <wrap>true</wrap>
+              <chooseType>true</chooseType>
+              <typeDomainEnabled>true</typeDomainEnabled>
+              <textEdit>true</textEdit>
+            </extInfo>
+          </items>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <heightInTableRows>3</heightInTableRows>
+            <autoMaxRowsCount>true</autoMaxRowsCount>
+            <autoInsertNewRow>true</autoInsertNewRow>
+            <header>true</header>
+            <headerHeight>1</headerHeight>
+            <horizontalScrollBar>AutoUse</horizontalScrollBar>
+            <verticalScrollBar>AutoUse</verticalScrollBar>
+            <horizontalLines>true</horizontalLines>
+            <verticalLines>true</verticalLines>
+            <searchOnInput>Auto</searchOnInput>
+            <initialListView>Auto</initialListView>
+            <horizontalStretch>true</horizontalStretch>
+            <borderColor xsi:type="core:ColorRef">
+              <color>Style.BorderColor</color>
+            </borderColor>
+            <searchStringLocation>None</searchStringLocation>
+            <viewStatusLocation>None</viewStatusLocation>
+            <searchControlLocation>None</searchControlLocation>
+            <rowFilter xsi:type="core:UndefinedValue"/>
+          </items>
+          <items xsi:type="form:FormField">
+            <name>McpТокенСервера</name>
+            <id>1122</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <dataPath xsi:type="form:DataPath">
+              <segments>McpТокенСервера</segments>
+            </dataPath>
+            <titleLocation>Left</titleLocation>
+            <toolTip>
+              <key>ru</key>
+              <value>Токен доступа выбранного в таблице сервера (Authorization: Bearer), например PAT для GitHub MCP. Колонкой таблицы не показывается — только этим полем; пусто — без авторизации</value>
+            </toolTip>
+          <extendedTooltip>
+            <name>McpТокенСервераРасширеннаяПодсказка</name>
+            <id>1123</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>McpТокенСервераКонтекстноеМеню</name>
+            <id>1124</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+            <type>InputField</type>
+            <editMode>Enter</editMode>
+            <extInfo xsi:type="form:InputFieldExtInfo">
+              <autoMaxWidth>true</autoMaxWidth>
+              <autoMaxHeight>true</autoMaxHeight>
+              <wrap>true</wrap>
+              <chooseType>true</chooseType>
+              <typeDomainEnabled>true</typeDomainEnabled>
+              <textEdit>true</textEdit>
+            </extInfo>
+          </items>
+          <items xsi:type="form:FormGroup">
+            <name>ГруппаОркестрацияКнопки</name>
+            <id>1125</id>
+          <items xsi:type="form:Button">
+            <name>ДемоСерверыMCPКнопка</name>
+            <id>1126</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <skipOnInput>false</skipOnInput>
+          <extendedTooltip>
+            <name>ДемоСерверыMCPКнопкаРасширеннаяПодсказка</name>
+            <id>1127</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+            <commandName>Form.Command.ДемоСерверыMCP</commandName>
+            <representation>Auto</representation>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <placementArea>UserCmds</placementArea>
+            <representationInContextMenu>Auto</representationInContextMenu>
+          </items>
+          <items xsi:type="form:Button">
+            <name>СохранитьСерверыMCPКнопка</name>
+            <id>1128</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <skipOnInput>false</skipOnInput>
+          <extendedTooltip>
+            <name>СохранитьСерверыMCPКнопкаРасширеннаяПодсказка</name>
+            <id>1129</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+            <commandName>Form.Command.СохранитьСерверыMCP</commandName>
+            <representation>Auto</representation>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <placementArea>UserCmds</placementArea>
+            <representationInContextMenu>Auto</representationInContextMenu>
+          </items>
+          <items xsi:type="form:Button">
+            <name>ОчиститьРеестрMCPКнопка</name>
+            <id>1130</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <skipOnInput>false</skipOnInput>
+          <extendedTooltip>
+            <name>ОчиститьРеестрMCPКнопкаРасширеннаяПодсказка</name>
+            <id>1131</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+            <commandName>Form.Command.ОчиститьРеестрMCP</commandName>
+            <representation>Auto</representation>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <placementArea>UserCmds</placementArea>
+            <representationInContextMenu>Auto</representationInContextMenu>
+          </items>
+          <items xsi:type="form:Button">
+            <name>ПроверитьВсеСоединенияMCPКнопка</name>
+            <id>1132</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <skipOnInput>false</skipOnInput>
+          <extendedTooltip>
+            <name>ПроверитьВсеСоединенияMCPКнопкаРасширеннаяПодсказка</name>
+            <id>1133</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+            <commandName>Form.Command.ПроверитьВсеСоединенияMCP</commandName>
+            <representation>Auto</representation>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <placementArea>UserCmds</placementArea>
+            <representationInContextMenu>Auto</representationInContextMenu>
+          </items>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+          <extendedTooltip>
+            <name>ГруппаОркестрацияКнопкиРасширеннаяПодсказка</name>
+            <id>1165</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+            <type>UsualGroup</type>
+            <extInfo xsi:type="form:UsualGroupExtInfo">
+              <group>Horizontal</group>
+              <showLeftMargin>true</showLeftMargin>
+              <united>true</united>
+              <throughAlign>Auto</throughAlign>
+              <currentRowUse>Auto</currentRowUse>
+            </extInfo>
+          </items>
+          <items xsi:type="form:FormGroup">
+            <name>ГруппаОркестрацияДемо</name>
+            <id>1134</id>
+          <items xsi:type="form:Button">
+            <name>ДемоОркестрацияКнопка</name>
+            <id>1135</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <skipOnInput>false</skipOnInput>
+          <extendedTooltip>
+            <name>ДемоОркестрацияКнопкаРасширеннаяПодсказка</name>
+            <id>1136</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+            <commandName>Form.Command.ДемоОркестрация</commandName>
+            <representation>Auto</representation>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <placementArea>UserCmds</placementArea>
+            <representationInContextMenu>Auto</representationInContextMenu>
+          </items>
+          <items xsi:type="form:Button">
+            <name>ДемоОтказСервераКнопка</name>
+            <id>1137</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <skipOnInput>false</skipOnInput>
+          <extendedTooltip>
+            <name>ДемоОтказСервераКнопкаРасширеннаяПодсказка</name>
+            <id>1138</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+            <commandName>Form.Command.ДемоОтказСервера</commandName>
+            <representation>Auto</representation>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <placementArea>UserCmds</placementArea>
+            <representationInContextMenu>Auto</representationInContextMenu>
+          </items>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+          <extendedTooltip>
+            <name>ГруппаОркестрацияДемоРасширеннаяПодсказка</name>
+            <id>1174</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+            <type>UsualGroup</type>
+            <extInfo xsi:type="form:UsualGroupExtInfo">
+              <group>Horizontal</group>
+              <showLeftMargin>true</showLeftMargin>
+              <united>true</united>
+              <throughAlign>Auto</throughAlign>
+              <currentRowUse>Auto</currentRowUse>
+            </extInfo>
+          </items>
+          <items xsi:type="form:Table">
+            <name>ШагиОркестрации</name>
+            <id>1139</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <dataPath xsi:type="form:DataPath">
+              <segments>ШагиОркестрации</segments>
+            </dataPath>
+            <titleLocation>Top</titleLocation>
+          <toolTip>
+            <key>ru</key>
+            <value>Вызовы MCP-инструментов последнего обмена с атрибуцией к серверу и статусом (детерминированно из журнала агента): выбор инструментов, порядок вызовов и место остановки видны без оценки ответа модели; в демо-сценариях ожидаемые, но невызванные шаги помечены «не вызывался»</value>
+          </toolTip>
+          <extendedTooltip>
+            <name>ШагиОркестрацииРасширеннаяПодсказка</name>
+            <id>1140</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>ШагиОркестрацииКонтекстноеМеню</name>
+            <id>1141</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+          <items xsi:type="form:FormField">
+            <name>ШагиОркестрацииШаг</name>
+            <id>1142</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <dataPath xsi:type="form:DataPath">
+              <segments>ШагиОркестрации.Шаг</segments>
+            </dataPath>
+          <extendedTooltip>
+            <name>ШагиОркестрацииШагРасширеннаяПодсказка</name>
+            <id>1143</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>ШагиОркестрацииШагКонтекстноеМеню</name>
+            <id>1144</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+          <readOnly>true</readOnly>
+            <type>InputField</type>
+            <editMode>Enter</editMode>
+            <showInHeader>true</showInHeader>
+            <headerHorizontalAlign>Left</headerHorizontalAlign>
+            <extInfo xsi:type="form:InputFieldExtInfo">
+              <width>6</width>
+              <maxWidth>6</maxWidth>
+              <autoMaxHeight>true</autoMaxHeight>
+              <wrap>true</wrap>
+              <chooseType>true</chooseType>
+              <typeDomainEnabled>true</typeDomainEnabled>
+              <textEdit>true</textEdit>
+            </extInfo>
+          </items>
+          <items xsi:type="form:FormField">
+            <name>ШагиОркестрацииСервер</name>
+            <id>1145</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <dataPath xsi:type="form:DataPath">
+              <segments>ШагиОркестрации.Сервер</segments>
+            </dataPath>
+          <toolTip>
+            <key>ru</key>
+            <value>Сервер реестра (namespace из полного имени инструмента)</value>
+          </toolTip>
+          <extendedTooltip>
+            <name>ШагиОркестрацииСерверРасширеннаяПодсказка</name>
+            <id>1146</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>ШагиОркестрацииСерверКонтекстноеМеню</name>
+            <id>1147</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+          <readOnly>true</readOnly>
+            <type>InputField</type>
+            <editMode>Enter</editMode>
+            <showInHeader>true</showInHeader>
+            <headerHorizontalAlign>Left</headerHorizontalAlign>
+            <extInfo xsi:type="form:InputFieldExtInfo">
+              <width>10</width>
+              <maxWidth>10</maxWidth>
+              <autoMaxHeight>true</autoMaxHeight>
+              <wrap>true</wrap>
+              <chooseType>true</chooseType>
+              <typeDomainEnabled>true</typeDomainEnabled>
+              <textEdit>true</textEdit>
+            </extInfo>
+          </items>
+          <items xsi:type="form:FormField">
+            <name>ШагиОркестрацииИнструмент</name>
+            <id>1148</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <dataPath xsi:type="form:DataPath">
+              <segments>ШагиОркестрации.Инструмент</segments>
+            </dataPath>
+          <toolTip>
+            <key>ru</key>
+            <value>Полное имя mcp__&lt;сервер&gt;__&lt;инструмент&gt; — по нему вызов маршрутизирован на соединение сервера</value>
+          </toolTip>
+          <extendedTooltip>
+            <name>ШагиОркестрацииИнструментРасширеннаяПодсказка</name>
+            <id>1149</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>ШагиОркестрацииИнструментКонтекстноеМеню</name>
+            <id>1150</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+          <readOnly>true</readOnly>
+            <type>InputField</type>
+            <editMode>Enter</editMode>
+            <showInHeader>true</showInHeader>
+            <headerHorizontalAlign>Left</headerHorizontalAlign>
+            <extInfo xsi:type="form:InputFieldExtInfo">
+              <width>30</width>
+              <maxWidth>30</maxWidth>
+              <autoMaxHeight>true</autoMaxHeight>
+              <wrap>true</wrap>
+              <chooseType>true</chooseType>
+              <typeDomainEnabled>true</typeDomainEnabled>
+              <textEdit>true</textEdit>
+            </extInfo>
+          </items>
+          <items xsi:type="form:FormField">
+            <name>ШагиОркестрацииСтатус</name>
+            <id>1151</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <dataPath xsi:type="form:DataPath">
+              <segments>ШагиОркестрации.Статус</segments>
+            </dataPath>
+          <extendedTooltip>
+            <name>ШагиОркестрацииСтатусРасширеннаяПодсказка</name>
+            <id>1152</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>ШагиОркестрацииСтатусКонтекстноеМеню</name>
+            <id>1153</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+          <readOnly>true</readOnly>
+            <type>InputField</type>
+            <editMode>Enter</editMode>
+            <showInHeader>true</showInHeader>
+            <headerHorizontalAlign>Left</headerHorizontalAlign>
+            <extInfo xsi:type="form:InputFieldExtInfo">
+              <width>14</width>
+              <maxWidth>14</maxWidth>
+              <autoMaxHeight>true</autoMaxHeight>
+              <wrap>true</wrap>
+              <chooseType>true</chooseType>
+              <typeDomainEnabled>true</typeDomainEnabled>
+              <textEdit>true</textEdit>
+            </extInfo>
+          </items>
+          <items xsi:type="form:FormField">
+            <name>ШагиОркестрацииИтог</name>
+            <id>1154</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <dataPath xsi:type="form:DataPath">
+              <segments>ШагиОркестрации.Итог</segments>
+            </dataPath>
+          <toolTip>
+            <key>ru</key>
+            <value>Усечённый результат вызова</value>
+          </toolTip>
+          <extendedTooltip>
+            <name>ШагиОркестрацииИтогРасширеннаяПодсказка</name>
+            <id>1155</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>ШагиОркестрацииИтогКонтекстноеМеню</name>
+            <id>1156</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+          <readOnly>true</readOnly>
+            <type>InputField</type>
+            <editMode>Enter</editMode>
+            <showInHeader>true</showInHeader>
+            <headerHorizontalAlign>Left</headerHorizontalAlign>
+            <extInfo xsi:type="form:InputFieldExtInfo">
+              <autoMaxHeight>true</autoMaxHeight>
+              <wrap>true</wrap>
+              <chooseType>true</chooseType>
+              <typeDomainEnabled>true</typeDomainEnabled>
+              <textEdit>true</textEdit>
+            </extInfo>
+          </items>
+          <readOnly>true</readOnly>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <heightInTableRows>4</heightInTableRows>
+            <autoMaxRowsCount>true</autoMaxRowsCount>
+            <autoInsertNewRow>true</autoInsertNewRow>
+            <header>true</header>
+            <headerHeight>1</headerHeight>
+            <horizontalScrollBar>AutoUse</horizontalScrollBar>
+            <verticalScrollBar>AutoUse</verticalScrollBar>
+            <horizontalLines>true</horizontalLines>
+            <verticalLines>true</verticalLines>
+            <searchOnInput>Auto</searchOnInput>
+            <initialListView>Auto</initialListView>
+            <horizontalStretch>true</horizontalStretch>
+            <borderColor xsi:type="core:ColorRef">
+              <color>Style.BorderColor</color>
+            </borderColor>
+            <searchStringLocation>None</searchStringLocation>
+            <viewStatusLocation>None</viewStatusLocation>
+            <searchControlLocation>None</searchControlLocation>
+            <rowFilter xsi:type="core:UndefinedValue"/>
+          </items>
+          <items xsi:type="form:FormField">
+            <name>ИтогОркестрации</name>
+            <id>1157</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <dataPath xsi:type="form:DataPath">
+              <segments>ИтогОркестрации</segments>
+            </dataPath>
+            <titleLocation>None</titleLocation>
+            <toolTip>
+              <key>ru</key>
+              <value>Детерминированный итог демо-сценария Дня 20: полнота флоу оркестрации / корректность обработки отказа сервера — по журналу агента, без оценки ответа модели</value>
+            </toolTip>
+          <extendedTooltip>
+            <name>ИтогОркестрацииРасширеннаяПодсказка</name>
+            <id>1158</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>ИтогОркестрацииКонтекстноеМеню</name>
+            <id>1159</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+          <readOnly>true</readOnly>
+            <type>InputField</type>
+            <editMode>Enter</editMode>
+            <extInfo xsi:type="form:InputFieldExtInfo">
+              <autoMaxWidth>true</autoMaxWidth>
+              <autoMaxHeight>true</autoMaxHeight>
+              <wrap>true</wrap>
+              <chooseType>true</chooseType>
+              <typeDomainEnabled>true</typeDomainEnabled>
+              <textEdit>true</textEdit>
+            </extInfo>
+          </items>
+          <visible>true</visible>
+          <enabled>true</enabled>
+          <userVisible>
+            <common>true</common>
+          </userVisible>
+          <title>
+            <key>ru</key>
+            <value>Оркестрация серверов (День 20)</value>
+          </title>
+          <toolTip>
+            <key>ru</key>
+            <value>Несколько MCP-серверов перед агентом одновременно: инструменты всех включённых серверов собираются в один список для модели, полное имя mcp__&lt;сервер&gt;__&lt;инструмент&gt; по имени выбирает соединение, одинаковые имена на разных серверах различаются префиксом сервера. Пустой реестр = режим совместимости Дней 16–19 (один сервер из констант)</value>
+          </toolTip>
+          <extendedTooltip>
+            <name>ГруппаОркестрацияMCPРасширеннаяПодсказка</name>
+            <id>1160</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <type>UsualGroup</type>
+          <extInfo xsi:type="form:UsualGroupExtInfo">
+            <group>Vertical</group>
+            <behavior>Collapsible</behavior>
+            <controlRepresentation>Picture</controlRepresentation>
+            <representation>NormalSeparation</representation>
+            <showLeftMargin>true</showLeftMargin>
+            <united>true</united>
+            <showTitle>true</showTitle>
+            <throughAlign>Auto</throughAlign>
+            <currentRowUse>Auto</currentRowUse>
+          </extInfo>
+        </items>
         <visible>true</visible>
         <enabled>true</enabled>
         <userVisible>
@@ -12797,6 +13707,332 @@
       <common>true</common>
     </edit>
   </attributes>
+  <attributes>
+    <name>McpСерверыТаблица</name>
+    <title>
+      <key>ru</key>
+      <value>Серверы MCP (реестр)</value>
+    </title>
+    <id>76</id>
+    <valueType>
+      <types>ValueTable</types>
+    </valueType>
+    <view>
+      <common>true</common>
+    </view>
+    <edit>
+      <common>true</common>
+    </edit>
+    <columns>
+      <name>Имя</name>
+      <title>
+        <key>ru</key>
+        <value>Имя (namespace)</value>
+      </title>
+      <id>1</id>
+      <valueType>
+        <types>String</types>
+        <stringQualifiers>
+          <length>30</length>
+        </stringQualifiers>
+      </valueType>
+      <view>
+        <common>true</common>
+      </view>
+      <edit>
+        <common>true</common>
+      </edit>
+    </columns>
+    <columns>
+      <name>Адрес</name>
+      <title>
+        <key>ru</key>
+        <value>Адрес</value>
+      </title>
+      <id>2</id>
+      <valueType>
+        <types>String</types>
+        <stringQualifiers>
+          <length>250</length>
+        </stringQualifiers>
+      </valueType>
+      <view>
+        <common>true</common>
+      </view>
+      <edit>
+        <common>true</common>
+      </edit>
+    </columns>
+    <columns>
+      <name>Токен</name>
+      <title>
+        <key>ru</key>
+        <value>Токен</value>
+      </title>
+      <id>3</id>
+      <valueType>
+        <types>String</types>
+        <stringQualifiers>
+          <length>250</length>
+        </stringQualifiers>
+      </valueType>
+      <view>
+        <common>true</common>
+      </view>
+      <edit>
+        <common>true</common>
+      </edit>
+    </columns>
+    <columns>
+      <name>Включен</name>
+      <title>
+        <key>ru</key>
+        <value>Вкл.</value>
+      </title>
+      <id>4</id>
+      <valueType>
+        <types>Boolean</types>
+      </valueType>
+      <view>
+        <common>true</common>
+      </view>
+      <edit>
+        <common>true</common>
+      </edit>
+    </columns>
+    <columns>
+      <name>Основной</name>
+      <title>
+        <key>ru</key>
+        <value>Осн.</value>
+      </title>
+      <id>5</id>
+      <valueType>
+        <types>Boolean</types>
+      </valueType>
+      <view>
+        <common>true</common>
+      </view>
+      <edit>
+        <common>true</common>
+      </edit>
+    </columns>
+    <columns>
+      <name>Статус</name>
+      <title>
+        <key>ru</key>
+        <value>Статус</value>
+      </title>
+      <id>6</id>
+      <valueType>
+        <types>String</types>
+        <stringQualifiers>
+          <length>100</length>
+        </stringQualifiers>
+      </valueType>
+      <view>
+        <common>true</common>
+      </view>
+      <edit>
+        <common>true</common>
+      </edit>
+    </columns>
+    <columns>
+      <name>ЧислоИнструментов</name>
+      <title>
+        <key>ru</key>
+        <value>Инстр.</value>
+      </title>
+      <id>7</id>
+      <valueType>
+        <types>Number</types>
+        <numberQualifiers>
+          <precision>5</precision>
+          <scale>0</scale>
+          <nonNegative>true</nonNegative>
+        </numberQualifiers>
+      </valueType>
+      <view>
+        <common>true</common>
+      </view>
+      <edit>
+        <common>true</common>
+      </edit>
+    </columns>
+    <columns>
+      <name>ТекстОшибки</name>
+      <title>
+        <key>ru</key>
+        <value>Ошибка</value>
+      </title>
+      <id>8</id>
+      <valueType>
+        <types>String</types>
+        <stringQualifiers/>
+      </valueType>
+      <view>
+        <common>true</common>
+      </view>
+      <edit>
+        <common>true</common>
+      </edit>
+    </columns>
+  </attributes>
+  <attributes>
+    <name>McpТокенСервера</name>
+    <title>
+      <key>ru</key>
+      <value>Токен выбранного сервера</value>
+    </title>
+    <id>77</id>
+    <valueType>
+        <types>String</types>
+        <stringQualifiers>
+          <length>250</length>
+        </stringQualifiers>
+    </valueType>
+    <view>
+      <common>true</common>
+    </view>
+    <edit>
+      <common>true</common>
+    </edit>
+  </attributes>
+  <attributes>
+    <name>ШагиОркестрации</name>
+    <title>
+      <key>ru</key>
+      <value>Шаги оркестрации MCP</value>
+    </title>
+    <id>78</id>
+    <valueType>
+      <types>ValueTable</types>
+    </valueType>
+    <view>
+      <common>true</common>
+    </view>
+    <edit>
+      <common>true</common>
+    </edit>
+    <columns>
+      <name>Шаг</name>
+      <title>
+        <key>ru</key>
+        <value>Шаг</value>
+      </title>
+      <id>1</id>
+      <valueType>
+        <types>Number</types>
+        <numberQualifiers>
+          <precision>3</precision>
+          <scale>0</scale>
+          <nonNegative>true</nonNegative>
+        </numberQualifiers>
+      </valueType>
+      <view>
+        <common>true</common>
+      </view>
+      <edit>
+        <common>true</common>
+      </edit>
+    </columns>
+    <columns>
+      <name>Сервер</name>
+      <title>
+        <key>ru</key>
+        <value>Сервер</value>
+      </title>
+      <id>2</id>
+      <valueType>
+        <types>String</types>
+        <stringQualifiers>
+          <length>30</length>
+        </stringQualifiers>
+      </valueType>
+      <view>
+        <common>true</common>
+      </view>
+      <edit>
+        <common>true</common>
+      </edit>
+    </columns>
+    <columns>
+      <name>Инструмент</name>
+      <title>
+        <key>ru</key>
+        <value>Инструмент</value>
+      </title>
+      <id>3</id>
+      <valueType>
+        <types>String</types>
+        <stringQualifiers>
+          <length>100</length>
+        </stringQualifiers>
+      </valueType>
+      <view>
+        <common>true</common>
+      </view>
+      <edit>
+        <common>true</common>
+      </edit>
+    </columns>
+    <columns>
+      <name>Статус</name>
+      <title>
+        <key>ru</key>
+        <value>Статус</value>
+      </title>
+      <id>4</id>
+      <valueType>
+        <types>String</types>
+        <stringQualifiers>
+          <length>100</length>
+        </stringQualifiers>
+      </valueType>
+      <view>
+        <common>true</common>
+      </view>
+      <edit>
+        <common>true</common>
+      </edit>
+    </columns>
+    <columns>
+      <name>Итог</name>
+      <title>
+        <key>ru</key>
+        <value>Итог (усечённый результат)</value>
+      </title>
+      <id>5</id>
+      <valueType>
+        <types>String</types>
+        <stringQualifiers/>
+      </valueType>
+      <view>
+        <common>true</common>
+      </view>
+      <edit>
+        <common>true</common>
+      </edit>
+    </columns>
+  </attributes>
+  <attributes>
+    <name>ИтогОркестрации</name>
+    <title>
+      <key>ru</key>
+      <value>Итог оркестрации</value>
+    </title>
+    <id>79</id>
+    <valueType>
+        <types>String</types>
+        <stringQualifiers/>
+    </valueType>
+    <view>
+      <common>true</common>
+    </view>
+    <edit>
+      <common>true</common>
+    </edit>
+  </attributes>
   <formCommands>
     <name>ОтправитьВопрос</name>
     <title>
@@ -13886,6 +15122,132 @@
     <action xsi:type="form:FormCommandHandlerContainer">
       <handler>
         <name>ДемоПайплайнПустой</name>
+      </handler>
+    </action>
+    <currentRowUse>DontUse</currentRowUse>
+  </formCommands>
+  <formCommands>
+    <name>ДемоСерверыMCP</name>
+    <title>
+      <key>ru</key>
+      <value>Демо-серверы</value>
+    </title>
+    <id>60</id>
+    <toolTip>
+      <key>ru</key>
+      <value>Оркестрация (День 20): заполнить реестр тремя серверами — local (свой, :8000, основной), local2 (второй экземпляр своего сервера, :8001 — те же инструменты, что у local: проверка разрешения коллизий имён) и github (чужой GitHub MCP readonly, токен копируется из константы). Существующие элементы не меняет</value>
+    </toolTip>
+    <use>
+      <common>true</common>
+    </use>
+    <action xsi:type="form:FormCommandHandlerContainer">
+      <handler>
+        <name>ДемоСерверыMCP</name>
+      </handler>
+    </action>
+    <currentRowUse>DontUse</currentRowUse>
+  </formCommands>
+  <formCommands>
+    <name>СохранитьСерверыMCP</name>
+    <title>
+      <key>ru</key>
+      <value>Сохранить серверы</value>
+    </title>
+    <id>61</id>
+    <toolTip>
+      <key>ru</key>
+      <value>Сохранить таблицу серверов в реестр: новые создать, существующие обновить, отсутствующие пометить на удаление. Валидация: уникальное имя-латиница, адрес с http(s)://, основной не более одного</value>
+    </toolTip>
+    <use>
+      <common>true</common>
+    </use>
+    <action xsi:type="form:FormCommandHandlerContainer">
+      <handler>
+        <name>СохранитьСерверыMCP</name>
+      </handler>
+    </action>
+    <currentRowUse>DontUse</currentRowUse>
+  </formCommands>
+  <formCommands>
+    <name>ОчиститьРеестрMCP</name>
+    <title>
+      <key>ru</key>
+      <value>Очистить реестр</value>
+    </title>
+    <id>62</id>
+    <toolTip>
+      <key>ru</key>
+      <value>Пометить все серверы реестра на удаление — возврат к режиму совместимости Дней 16–19 (один сервер из констант, имена инструментов без namespace)</value>
+    </toolTip>
+    <use>
+      <common>true</common>
+    </use>
+    <action xsi:type="form:FormCommandHandlerContainer">
+      <handler>
+        <name>ОчиститьРеестрMCP</name>
+      </handler>
+    </action>
+    <currentRowUse>DontUse</currentRowUse>
+  </formCommands>
+  <formCommands>
+    <name>ПроверитьВсеСоединенияMCP</name>
+    <title>
+      <key>ru</key>
+      <value>Проверить все соединения</value>
+    </title>
+    <id>63</id>
+    <toolTip>
+      <key>ru</key>
+      <value>Поднять и корректно закрыть соединение с каждым сервером реестра (initialize + tools/list + DELETE): статусы, версии и число инструментов — в таблице серверов и журнале</value>
+    </toolTip>
+    <use>
+      <common>true</common>
+    </use>
+    <action xsi:type="form:FormCommandHandlerContainer">
+      <handler>
+        <name>ПроверитьВсеСоединенияMCP</name>
+      </handler>
+    </action>
+    <currentRowUse>DontUse</currentRowUse>
+  </formCommands>
+  <formCommands>
+    <name>ДемоОркестрация</name>
+    <title>
+      <key>ru</key>
+      <value>Демо: оркестрация (3 сервера)</value>
+    </title>
+    <id>64</id>
+    <toolTip>
+      <key>ru</key>
+      <value>День 20: длинный флоу одним вопросом — задачи из local, поиск и выдержка постов из local2, репозиторий и README из github, сводка в файл через local. Проверяются выбор инструментов, маршрутизация по имени и порядок вызовов (таблица «Шаги оркестрации»)</value>
+    </toolTip>
+    <use>
+      <common>true</common>
+    </use>
+    <action xsi:type="form:FormCommandHandlerContainer">
+      <handler>
+        <name>ДемоОркестрация</name>
+      </handler>
+    </action>
+    <currentRowUse>DontUse</currentRowUse>
+  </formCommands>
+  <formCommands>
+    <name>ДемоОтказСервера</name>
+    <title>
+      <key>ru</key>
+      <value>Демо: отказ сервера</value>
+    </title>
+    <id>65</id>
+    <toolTip>
+      <key>ru</key>
+      <value>День 20: тот же флоу с остановленным сервером local2 (закройте его консоль, порт 8001). Ожидается: агент сообщает о недоступности local2, продолжает остальными серверами и не выдумывает результат</value>
+    </toolTip>
+    <use>
+      <common>true</common>
+    </use>
+    <action xsi:type="form:FormCommandHandlerContainer">
+      <handler>
+        <name>ДемоОтказСервера</name>
       </handler>
     </action>
     <currentRowUse>DontUse</currentRowUse>

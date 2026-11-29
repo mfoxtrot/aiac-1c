@@ -47,6 +47,7 @@
   <styleItems>StyleItem.KimiЦветПользователя</styleItems>
   <commonModules>CommonModule.KimiAPIСервер</commonModules>
   <commonModules>CommonModule.KimiMCPSервер</commonModules>
+  <commonModules>CommonModule.KimiMCPОркестрацияСервер</commonModules>
   <commonModules>CommonModule.KimiАгентИнструменты</commonModules>
   <commonModules>CommonModule.KimiАгентСервер</commonModules>
   <commonModules>CommonModule.KimiИнвариантыСервер</commonModules>
@@ -72,6 +73,7 @@
   <constants>Constant.KimiApiKey</constants>
   <constants>Constant.McpСерверАдрес</constants>
   <constants>Constant.McpТокен</constants>
+  <catalogs>Catalog.KimiMCPSерверы</catalogs>
   <catalogs>Catalog.KimiЗадачиГенерации</catalogs>
   <catalogs>Catalog.KimiЗадачиРассуждений</catalogs>
   <catalogs>Catalog.KimiИнварианты</catalogs>
