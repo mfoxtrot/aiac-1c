@@ -120,6 +120,10 @@
         <dataPath xsi:type="form:DataPath">
           <segments>ИнтервалОтчетаСек</segments>
         </dataPath>
+        <handlers>
+          <event>OnChange</event>
+          <name>ИнтервалОтчетаСекПриИзменении</name>
+        </handlers>
         <extendedTooltip>
           <name>ИнтервалОтчетаСекРасширеннаяПодсказка</name>
           <id>11</id>
@@ -240,6 +244,55 @@
         <contextMenu>
           <name>СводкаLLMКонтекстноеМеню</name>
           <id>18</id>
+          <visible>true</visible>
+          <enabled>true</enabled>
+          <userVisible>
+            <common>true</common>
+          </userVisible>
+          <autoFill>true</autoFill>
+        </contextMenu>
+        <type>CheckBoxField</type>
+        <editMode>Enter</editMode>
+        <extInfo xsi:type="form:CheckBoxFieldExtInfo"/>
+      </items>
+      <items xsi:type="form:FormField">
+        <name>ДемоРежим</name>
+        <id>71</id>
+        <visible>true</visible>
+        <enabled>true</enabled>
+        <userVisible>
+          <common>true</common>
+        </userVisible>
+        <dataPath xsi:type="form:DataPath">
+          <segments>ДемоРежим</segments>
+        </dataPath>
+        <toolTip>
+          <key>ru</key>
+          <value>Тики выполняет форма (обработчик ожидания), пока она открыта: регламентные задания в файловой базе физически не выполняются чаще раза в минуту. При включении регламентные задания выключаются — без дублей</value>
+        </toolTip>
+        <toolTipRepresentation>Button</toolTipRepresentation>
+        <handlers>
+          <event>OnChange</event>
+          <name>ДемоРежимПриИзменении</name>
+        </handlers>
+        <extendedTooltip>
+          <name>ДемоРежимРасширеннаяПодсказка</name>
+          <id>72</id>
+          <visible>true</visible>
+          <enabled>true</enabled>
+          <userVisible>
+            <common>true</common>
+          </userVisible>
+          <type>Label</type>
+          <autoMaxWidth>true</autoMaxWidth>
+          <autoMaxHeight>true</autoMaxHeight>
+          <extInfo xsi:type="form:LabelDecorationExtInfo">
+            <horizontalAlign>Left</horizontalAlign>
+          </extInfo>
+        </extendedTooltip>
+        <contextMenu>
+          <name>ДемоРежимКонтекстноеМеню</name>
+          <id>73</id>
           <visible>true</visible>
           <enabled>true</enabled>
           <userVisible>
@@ -1265,6 +1318,23 @@
       <value>LLM-сводка в отчёте (Gemini)</value>
     </title>
     <id>5</id>
+    <valueType>
+      <types>Boolean</types>
+    </valueType>
+    <view>
+      <common>true</common>
+    </view>
+    <edit>
+      <common>true</common>
+    </edit>
+  </attributes>
+  <attributes>
+    <name>ДемоРежим</name>
+    <title>
+      <key>ru</key>
+      <value>Быстрый демо-режим (тики, пока открыта форма)</value>
+    </title>
+    <id>15</id>
     <valueType>
       <types>Boolean</types>
     </valueType>
