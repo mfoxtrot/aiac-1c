@@ -202,6 +202,18 @@ TOOLS = [
             },
         },
     },
+    {
+        "name": "metrics_clear",
+        "description": (
+            "Очистка накопителя (День 18, доработка приёмки): удаляет ВСЕ "
+            "замеры из накопителя SQLite. Возвращает число удалённых записей. "
+            "Действие необратимо — вызывать по явной команде пользователя."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {},
+        },
+    },
 ]
 
 
@@ -416,12 +428,23 @@ def tool_metrics_read(arguments):
     return "\n".join(lines)
 
 
+def tool_metrics_clear(arguments):
+    """Инструмент metrics_clear: полная очистка накопителя (по явной команде
+    пользователя с формы 1С; действие необратимо)."""
+    with db_connect() as connection:
+        total = connection.execute("SELECT COUNT(*) FROM samples").fetchone()[0]
+        connection.execute("DELETE FROM samples")
+    logging.info("накопитель очищен (%d записей)", total)
+    return "Накопитель очищен: удалено %d записей." % total
+
+
 TOOL_HANDLERS = {
     "tasks_find": tool_tasks_find,
     "tasks_get": tool_tasks_get,
     "weather_collect": tool_weather_collect,
     "metrics_store": tool_metrics_store,
     "metrics_read": tool_metrics_read,
+    "metrics_clear": tool_metrics_clear,
 }
 
 

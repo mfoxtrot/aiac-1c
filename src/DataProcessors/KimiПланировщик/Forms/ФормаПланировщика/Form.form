@@ -60,7 +60,7 @@
       <name>ГруппаИнтервалы</name>
       <id>6</id>
       <items xsi:type="form:FormField">
-        <name>ИнтервалСбораМин</name>
+        <name>ИнтервалСбораСек</name>
         <id>7</id>
         <visible>true</visible>
         <enabled>true</enabled>
@@ -68,10 +68,10 @@
           <common>true</common>
         </userVisible>
         <dataPath xsi:type="form:DataPath">
-          <segments>ИнтервалСбораМин</segments>
+          <segments>ИнтервалСбораСек</segments>
         </dataPath>
         <extendedTooltip>
-          <name>ИнтервалСбораМинРасширеннаяПодсказка</name>
+          <name>ИнтервалСбораСекРасширеннаяПодсказка</name>
           <id>8</id>
           <visible>true</visible>
           <enabled>true</enabled>
@@ -86,7 +86,7 @@
           </extInfo>
         </extendedTooltip>
         <contextMenu>
-          <name>ИнтервалСбораМинКонтекстноеМеню</name>
+          <name>ИнтервалСбораСекКонтекстноеМеню</name>
           <id>9</id>
           <visible>true</visible>
           <enabled>true</enabled>
@@ -106,7 +106,7 @@
         </extInfo>
       </items>
       <items xsi:type="form:FormField">
-        <name>ИнтервалОтчетаМин</name>
+        <name>ИнтервалОтчетаСек</name>
         <id>10</id>
         <visible>true</visible>
         <enabled>true</enabled>
@@ -114,10 +114,10 @@
           <common>true</common>
         </userVisible>
         <dataPath xsi:type="form:DataPath">
-          <segments>ИнтервалОтчетаМин</segments>
+          <segments>ИнтервалОтчетаСек</segments>
         </dataPath>
         <extendedTooltip>
-          <name>ИнтервалОтчетаМинРасширеннаяПодсказка</name>
+          <name>ИнтервалОтчетаСекРасширеннаяПодсказка</name>
           <id>11</id>
           <visible>true</visible>
           <enabled>true</enabled>
@@ -132,7 +132,7 @@
           </extInfo>
         </extendedTooltip>
         <contextMenu>
-          <name>ИнтервалОтчетаМинКонтекстноеМеню</name>
+          <name>ИнтервалОтчетаСекКонтекстноеМеню</name>
           <id>12</id>
           <visible>true</visible>
           <enabled>true</enabled>
@@ -963,18 +963,79 @@
   <items xsi:type="form:FormGroup">
     <name>ГруппаНакопленные</name>
     <id>54</id>
-    <items xsi:type="form:Button">
-      <name>ПрочитатьНакопленное</name>
-      <id>55</id>
+    <items xsi:type="form:FormGroup">
+      <name>ГруппаКнопокНакопленные</name>
+      <id>67</id>
+      <items xsi:type="form:Button">
+        <name>ПрочитатьНакопленное</name>
+        <id>55</id>
+        <visible>true</visible>
+        <enabled>true</enabled>
+        <userVisible>
+          <common>true</common>
+        </userVisible>
+        <skipOnInput>false</skipOnInput>
+        <extendedTooltip>
+          <name>ПрочитатьНакопленноеРасширеннаяПодсказка</name>
+          <id>56</id>
+          <visible>true</visible>
+          <enabled>true</enabled>
+          <userVisible>
+            <common>true</common>
+          </userVisible>
+          <type>Label</type>
+          <autoMaxWidth>true</autoMaxWidth>
+          <autoMaxHeight>true</autoMaxHeight>
+          <extInfo xsi:type="form:LabelDecorationExtInfo">
+            <horizontalAlign>Left</horizontalAlign>
+          </extInfo>
+        </extendedTooltip>
+        <commandName>Form.Command.ПрочитатьНакопленное</commandName>
+        <representation>Auto</representation>
+        <autoMaxWidth>true</autoMaxWidth>
+        <autoMaxHeight>true</autoMaxHeight>
+        <placementArea>UserCmds</placementArea>
+        <representationInContextMenu>Auto</representationInContextMenu>
+      </items>
+      <items xsi:type="form:Button">
+        <name>ОчиститьНакопленные</name>
+        <id>68</id>
+        <visible>true</visible>
+        <enabled>true</enabled>
+        <userVisible>
+          <common>true</common>
+        </userVisible>
+        <skipOnInput>false</skipOnInput>
+        <extendedTooltip>
+          <name>ОчиститьНакопленныеРасширеннаяПодсказка</name>
+          <id>69</id>
+          <visible>true</visible>
+          <enabled>true</enabled>
+          <userVisible>
+            <common>true</common>
+          </userVisible>
+          <type>Label</type>
+          <autoMaxWidth>true</autoMaxWidth>
+          <autoMaxHeight>true</autoMaxHeight>
+          <extInfo xsi:type="form:LabelDecorationExtInfo">
+            <horizontalAlign>Left</horizontalAlign>
+          </extInfo>
+        </extendedTooltip>
+        <commandName>Form.Command.ОчиститьНакопленные</commandName>
+        <representation>Auto</representation>
+        <autoMaxWidth>true</autoMaxWidth>
+        <autoMaxHeight>true</autoMaxHeight>
+        <placementArea>UserCmds</placementArea>
+        <representationInContextMenu>Auto</representationInContextMenu>
+      </items>
       <visible>true</visible>
       <enabled>true</enabled>
       <userVisible>
         <common>true</common>
       </userVisible>
-      <skipOnInput>false</skipOnInput>
       <extendedTooltip>
-        <name>ПрочитатьНакопленноеРасширеннаяПодсказка</name>
-        <id>56</id>
+        <name>ГруппаКнопокНакопленныеРасширеннаяПодсказка</name>
+        <id>70</id>
         <visible>true</visible>
         <enabled>true</enabled>
         <userVisible>
@@ -987,12 +1048,14 @@
           <horizontalAlign>Left</horizontalAlign>
         </extInfo>
       </extendedTooltip>
-      <commandName>Form.Command.ПрочитатьНакопленное</commandName>
-      <representation>Auto</representation>
-      <autoMaxWidth>true</autoMaxWidth>
-      <autoMaxHeight>true</autoMaxHeight>
-      <placementArea>UserCmds</placementArea>
-      <representationInContextMenu>Auto</representationInContextMenu>
+      <type>UsualGroup</type>
+      <extInfo xsi:type="form:UsualGroupExtInfo">
+        <group>Horizontal</group>
+        <showLeftMargin>true</showLeftMargin>
+        <united>true</united>
+        <throughAlign>Auto</throughAlign>
+        <currentRowUse>Auto</currentRowUse>
+      </extInfo>
     </items>
     <items xsi:type="form:FormField">
       <name>ТекстНакопленных</name>
@@ -1126,16 +1189,16 @@
     <main>true</main>
   </attributes>
   <attributes>
-    <name>ИнтервалСбораМин</name>
+    <name>ИнтервалСбораСек</name>
     <title>
       <key>ru</key>
-      <value>Сбор данных, каждые (мин)</value>
+      <value>Сбор данных, каждые (сек)</value>
     </title>
     <id>2</id>
     <valueType>
       <types>Number</types>
       <numberQualifiers>
-        <precision>3</precision>
+        <precision>6</precision>
         <scale>0</scale>
         <nonNegative>true</nonNegative>
       </numberQualifiers>
@@ -1148,16 +1211,16 @@
     </edit>
   </attributes>
   <attributes>
-    <name>ИнтервалОтчетаМин</name>
+    <name>ИнтервалОтчетаСек</name>
     <title>
       <key>ru</key>
-      <value>Отчёт, каждые (мин)</value>
+      <value>Отчёт, каждые (сек)</value>
     </title>
     <id>3</id>
     <valueType>
       <types>Number</types>
       <numberQualifiers>
-        <precision>3</precision>
+        <precision>6</precision>
         <scale>0</scale>
         <nonNegative>true</nonNegative>
       </numberQualifiers>
@@ -1501,6 +1564,27 @@
     <action xsi:type="form:FormCommandHandlerContainer">
       <handler>
         <name>ПрочитатьНакопленное</name>
+      </handler>
+    </action>
+    <currentRowUse>DontUse</currentRowUse>
+  </formCommands>
+  <formCommands>
+    <name>ОчиститьНакопленные</name>
+    <title>
+      <key>ru</key>
+      <value>Очистить накопленные</value>
+    </title>
+    <id>7</id>
+    <toolTip>
+      <key>ru</key>
+      <value>Удалить ВСЕ замеры из накопителя SQLite на MCP-сервере (инструмент metrics_clear); спрашивает подтверждение</value>
+    </toolTip>
+    <use>
+      <common>true</common>
+    </use>
+    <action xsi:type="form:FormCommandHandlerContainer">
+      <handler>
+        <name>ОчиститьНакопленные</name>
       </handler>
     </action>
     <currentRowUse>DontUse</currentRowUse>
