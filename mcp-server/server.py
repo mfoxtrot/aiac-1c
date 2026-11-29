@@ -29,6 +29,19 @@ KimiMCPSервер, День 16):
   * tasks_get — карточка задачи по номеру с данными владельца (обогащение
     вторым запросом к /users).
 
+День 18 (планировщик и фоновые задачи) добавляет инструменты сбора телеметрии,
+которые регламентные задания 1С дёргают по расписанию (общий модуль
+KimiПланировщикСервер вызывает их напрямую через клиент MCP, без модели):
+
+  * weather_collect — инструмент получения данных: текущая погода из
+    публичного API Open-Meteo (https://open-meteo.com, без ключа); возвращает
+    чистый JSON с метриками — он же является payload для сохранения;
+  * metrics_store — инструмент сохранения: валидирует payload и пишет запись
+    в накопитель SQLite (файл data/telemetry.db рядом с server.py, stdlib
+    sqlite3); данные переживают перезапуск сервера;
+  * metrics_read — инструмент чтения накопленного за период: агрегаты
+    (count/avg/min/max) по всем записям периода + список замеров.
+
 Запуск (Python 3.10+, сторонних зависимостей нет):
 
   python server.py [--host 127.0.0.1] [--port 8000]
@@ -40,16 +53,26 @@ KimiMCPSервер, День 16):
 import argparse
 import json
 import logging
+import os
+import sqlite3
 import urllib.error
 import urllib.request
 import uuid
+from datetime import datetime, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 PROTOCOL_VERSION = "2025-06-18"
-SERVER_INFO = {"name": "tasks-mcp-jsonplaceholder", "version": "1.0.0"}
+SERVER_INFO = {"name": "tasks-mcp-jsonplaceholder", "version": "1.1.0"}
 
 API_BASE = "https://jsonplaceholder.typicode.com"
 API_TIMEOUT = 30  # секунд на один вызов внешнего API
+
+# День 18: телеметрия планировщика — источник данных и файл накопителя.
+OPEN_METEO_BASE = "https://api.open-meteo.com/v1/forecast"
+DEFAULT_LATITUDE = 55.75    # Москва
+DEFAULT_LONGITUDE = 37.62
+DB_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+DB_PATH = os.path.join(DB_DIR, "telemetry.db")
 
 # Реестр инструментов сервера: имя, описание и JSON Schema входных параметров —
 # именно этот блок отдаётся клиенту методом tools/list и дальше почти 1:1
@@ -102,6 +125,93 @@ TOOLS = [
                 },
             },
             "required": ["task_id"],
+        },
+    },
+    {
+        "name": "weather_collect",
+        "description": (
+            "Инструмент получения данных (День 18): текущая погода из API "
+            "Open-Meteo — температура, влажность, скорость ветра, код погоды. "
+            "Возвращает чистый JSON замера; его строкой передавайте в "
+            "metrics_store для сохранения в накопитель."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "latitude": {
+                    "type": "number",
+                    "description": "Широта точки замера (по умолчанию 55.75 — Москва).",
+                    "default": DEFAULT_LATITUDE,
+                },
+                "longitude": {
+                    "type": "number",
+                    "description": "Долгота точки замера (по умолчанию 37.62 — Москва).",
+                    "default": DEFAULT_LONGITUDE,
+                },
+            },
+        },
+    },
+    {
+        "name": "metrics_store",
+        "description": (
+            "Инструмент сохранения (День 18): записывает замер телеметрии "
+            "(JSON-строка из weather_collect) в накопитель SQLite. Данные "
+            "накапливаются между запусками и переживают перезапуск сервера. "
+            "Возвращает номер записи и общее число записей в накопителе."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "payload": {
+                    "type": "string",
+                    "description": (
+                        "JSON-строка замера с полями collected_at, "
+                        "temperature_c, humidity_pct, wind_speed_kmh, "
+                        "weather_code (как возвращает weather_collect)."
+                    ),
+                },
+            },
+            "required": ["payload"],
+        },
+    },
+    {
+        "name": "metrics_read",
+        "description": (
+            "Инструмент чтения накопленного (День 18): возвращает агрегаты "
+            "всех замеров за период (число замеров, средняя/минимальная/"
+            "максимальная температура, средний ветер) и список замеров. "
+            "Используется для отчёта по расписанию — читает ВСЕ запуски "
+            "периода, а не последний."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "minutes": {
+                    "type": "integer",
+                    "description": "Глубина периода в минутах от текущего момента (по умолчанию 60).",
+                    "default": 60,
+                    "minimum": 1,
+                },
+                "limit": {
+                    "type": "integer",
+                    "description": "Максимум замеров в списке ответа (1-200, по умолчанию 50); агрегаты считаются по всем.",
+                    "default": 50,
+                    "minimum": 1,
+                    "maximum": 200,
+                },
+            },
+        },
+    },
+    {
+        "name": "metrics_clear",
+        "description": (
+            "Очистка накопителя (День 18, доработка приёмки): удаляет ВСЕ "
+            "замеры из накопителя SQLite. Возвращает число удалённых записей. "
+            "Действие необратимо — вызывать по явной команде пользователя."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {},
         },
     },
 ]
@@ -183,9 +293,158 @@ def tool_tasks_get(arguments):
     )
 
 
+# --- День 18: телеметрия планировщика (получение → сохранение → чтение) ---
+
+def http_get_json(url):
+    """GET с разбором JSON; сетевые ошибки всплывают вызывающему (urllib
+    подхватывает системные настройки прокси Windows — урок Дня 17)."""
+    request = urllib.request.Request(
+        url,
+        headers={"Accept": "application/json", "User-Agent": "tasks-mcp-server/1.1"},
+    )
+    with urllib.request.urlopen(request, timeout=API_TIMEOUT) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+def db_connect():
+    """Открывает накопитель SQLite (файл data/telemetry.db), создавая его
+    при первом обращении. Файл персистентен: данные накапливаются между
+    запусками планировщика и переживают перезапуск сервера."""
+    os.makedirs(DB_DIR, exist_ok=True)
+    connection = sqlite3.connect(DB_PATH)
+    connection.execute(
+        "CREATE TABLE IF NOT EXISTS samples ("
+        " id INTEGER PRIMARY KEY AUTOINCREMENT,"
+        " collected_at TEXT NOT NULL,"
+        " temperature_c REAL,"
+        " humidity_pct REAL,"
+        " wind_speed_kmh REAL,"
+        " weather_code INTEGER,"
+        " payload TEXT NOT NULL)"
+    )
+    return connection
+
+
+def tool_weather_collect(arguments):
+    """Инструмент weather_collect: текущая погода Open-Meteo чистым JSON.
+
+    Возвращаемая строка — одновременно payload для metrics_store: планировщик
+    передаёт её без разбора (получение и сохранение — разные инструменты,
+    как предписывает задание дня).
+    """
+    try:
+        latitude = float(arguments.get("latitude") or DEFAULT_LATITUDE)
+        longitude = float(arguments.get("longitude") or DEFAULT_LONGITUDE)
+    except (TypeError, ValueError):
+        raise ToolError("latitude/longitude должны быть числами")
+
+    url = ("%s?latitude=%s&longitude=%s"
+           "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code"
+           "&timezone=Europe%%2FMoscow" % (OPEN_METEO_BASE, latitude, longitude))
+    data = http_get_json(url)
+    current = data.get("current") or {}
+
+    sample = {
+        "collected_at": datetime.now().isoformat(timespec="seconds"),
+        "latitude": latitude,
+        "longitude": longitude,
+        "temperature_c": current.get("temperature_2m"),
+        "humidity_pct": current.get("relative_humidity_2m"),
+        "wind_speed_kmh": current.get("wind_speed_10m"),
+        "weather_code": current.get("weather_code"),
+    }
+    return json.dumps(sample, ensure_ascii=False)
+
+
+def tool_metrics_store(arguments):
+    """Инструмент metrics_store: валидация payload и запись в накопитель."""
+    payload = arguments.get("payload")
+    if not isinstance(payload, str) or not payload.strip():
+        raise ToolError("параметр payload обязателен (JSON-строка замера)")
+    try:
+        sample = json.loads(payload)
+    except ValueError:
+        raise ToolError("payload — не JSON; передайте строку из weather_collect как есть")
+    if not isinstance(sample, dict) or "collected_at" not in sample:
+        raise ToolError("в payload нет поля collected_at — это не замер weather_collect")
+
+    with db_connect() as connection:
+        cursor = connection.execute(
+            "INSERT INTO samples (collected_at, temperature_c, humidity_pct,"
+            " wind_speed_kmh, weather_code, payload) VALUES (?, ?, ?, ?, ?, ?)",
+            (str(sample.get("collected_at")),
+             sample.get("temperature_c"), sample.get("humidity_pct"),
+             sample.get("wind_speed_kmh"), sample.get("weather_code"),
+             payload),
+        )
+        sample_id = cursor.lastrowid
+        total = connection.execute("SELECT COUNT(*) FROM samples").fetchone()[0]
+
+    logging.info("замер #%d сохранён (всего %d)", sample_id, total)
+    return ("Замер #%d сохранён в накопитель (%s): температура %s °C, влажность %s %%, "
+            "ветер %s км/ч. Всего записей в накопителе: %d."
+            % (sample_id, sample.get("collected_at"),
+               sample.get("temperature_c"), sample.get("humidity_pct"),
+               sample.get("wind_speed_kmh"), total))
+
+
+def tool_metrics_read(arguments):
+    """Инструмент metrics_read: агрегаты всех замеров периода + список замеров."""
+    try:
+        minutes = int(arguments.get("minutes") or 60)
+        limit = int(arguments.get("limit") or 50)
+    except (TypeError, ValueError):
+        raise ToolError("minutes/limit должны быть целыми числами")
+    minutes = max(1, minutes)
+    limit = max(1, min(200, limit))
+
+    since = (datetime.now() - timedelta(minutes=minutes)).isoformat(timespec="seconds")
+    with db_connect() as connection:
+        totals = connection.execute(
+            "SELECT COUNT(*), AVG(temperature_c), MIN(temperature_c),"
+            " MAX(temperature_c), AVG(wind_speed_kmh), AVG(humidity_pct)"
+            " FROM samples WHERE collected_at >= ?", (since,),
+        ).fetchone()
+        rows = connection.execute(
+            "SELECT id, collected_at, temperature_c, humidity_pct, wind_speed_kmh"
+            " FROM samples WHERE collected_at >= ? ORDER BY id DESC LIMIT ?",
+            (since, limit),
+        ).fetchall()
+        all_time = connection.execute("SELECT COUNT(*) FROM samples").fetchone()[0]
+
+    count = totals[0]
+    lines = ["Период: последние %d мин (с %s). Замеров за период: %d. Всего в накопителе: %d."
+             % (minutes, since, count, all_time)]
+    if count:
+        lines.append("Агрегаты по всем %d замерам периода: температура средняя %.1f °C "
+                     "(мин %.1f, макс %.1f), влажность средняя %.0f %%, ветер средний %.1f км/ч."
+                     % (count, totals[1], totals[2], totals[3], totals[5], totals[4]))
+        lines.append("Замеры (новые первыми, до %d):" % limit)
+        for row in rows:
+            lines.append("#%d %s — %.1f °C, влажность %.0f %%, ветер %.1f км/ч"
+                         % (row[0], row[1], row[2], row[3], row[4]))
+    else:
+        lines.append("За период замеров нет — накопитель ждёт первых запусков планировщика.")
+    return "\n".join(lines)
+
+
+def tool_metrics_clear(arguments):
+    """Инструмент metrics_clear: полная очистка накопителя (по явной команде
+    пользователя с формы 1С; действие необратимо)."""
+    with db_connect() as connection:
+        total = connection.execute("SELECT COUNT(*) FROM samples").fetchone()[0]
+        connection.execute("DELETE FROM samples")
+    logging.info("накопитель очищен (%d записей)", total)
+    return "Накопитель очищен: удалено %d записей." % total
+
+
 TOOL_HANDLERS = {
     "tasks_find": tool_tasks_find,
     "tasks_get": tool_tasks_get,
+    "weather_collect": tool_weather_collect,
+    "metrics_store": tool_metrics_store,
+    "metrics_read": tool_metrics_read,
+    "metrics_clear": tool_metrics_clear,
 }
 
 
@@ -319,7 +578,7 @@ class McpRequestHandler(BaseHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="MCP-сервер «Трекер задач» (JSONPlaceholder), День 17")
+        description="MCP-сервер «Трекер задач» (JSONPlaceholder) + телеметрия планировщика (Open-Meteo/SQLite), Дни 17-18")
     parser.add_argument("--host", default="127.0.0.1",
                         help="адрес привязки (по умолчанию 127.0.0.1)")
     parser.add_argument("--port", type=int, default=8000,
@@ -327,9 +586,13 @@ def main():
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
+    with db_connect() as connection:
+        total = connection.execute("SELECT COUNT(*) FROM samples").fetchone()[0]
     server = ThreadingHTTPServer((args.host, args.port), McpRequestHandler)
     print("MCP-сервер «Трекер задач» слушает http://%s:%d/mcp" % (args.host, args.port))
-    print("Инструменты: %s. Внешний API: %s" % (", ".join(TOOL_HANDLERS), API_BASE))
+    print("Инструменты: %s." % ", ".join(TOOL_HANDLERS))
+    print("Внешние API: %s (задачи), %s (погода)." % (API_BASE, OPEN_METEO_BASE))
+    print("Накопитель телеметрии: %s (записей: %d)." % (DB_PATH, total))
     print("Остановка: Ctrl+C")
     try:
         server.serve_forever()

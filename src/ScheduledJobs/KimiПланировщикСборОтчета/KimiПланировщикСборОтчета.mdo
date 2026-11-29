@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:ScheduledJob xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="0823e5cb-7d57-4440-a8a4-8e4382f0a54f">
+  <name>KimiПланировщикСборОтчета</name>
+  <synonym>
+    <key>ru</key>
+    <value>Планировщик Kimi: сбор отчёта</value>
+  </synonym>
+  <comment>День 18: сборка агрегированного отчёта из накопленных данных — MCP-инструмент metrics_read по всем запускам периода, запись отчёта в журнал KimiЖурналПланировщика. Расписание назначается кодом при включении планировщика с формы</comment>
+  <methodName>CommonModule.KimiПланировщикСервер.ВыполнитьСборОтчетаПоРасписанию</methodName>
+  <description>Сборка агрегированного отчёта планировщика Kimi (MCP, День 18)</description>
+  <key></key>
+  <use>false</use>
+  <predefined>true</predefined>
+  <restartCountOnFailure>0</restartCountOnFailure>
+  <restartIntervalOnFailure>0</restartIntervalOnFailure>
+</mdclass:ScheduledJob>

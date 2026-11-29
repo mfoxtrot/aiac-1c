@@ -8,4 +8,5 @@
   <comment>Четвёртая неделя курса (День 16 и далее): подключение агента к внешним инструментам по протоколу MCP (Model Context Protocol) — клиент Streamable HTTP, схемы инструментов внешнего сервера в запросе к модели, смешанный набор локальных и MCP-инструментов</comment>
   <includeInCommandInterface>true</includeInCommandInterface>
   <content>CommonCommand.KimiАгент</content>
+  <content>CommonCommand.KimiПланировщик</content>
 </mdclass:Subsystem>
