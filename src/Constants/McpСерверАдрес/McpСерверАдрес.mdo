@@ -19,7 +19,7 @@
   <useStandardCommands>true</useStandardCommands>
   <toolTip>
     <key>ru</key>
-    <value>Адрес (URL) MCP-сервера по транспорту Streamable HTTP, например https://api.githubcopilot.com/mcp/readonly (GitHub MCP, рекомендуемый набор инструментов только для чтения) или https://docs.mcp.cloudflare.com/mcp (без авторизации). Заполняется в режиме 1С:Предприятие.</value>
+    <value>Адрес (URL) MCP-сервера по транспорту Streamable HTTP, например https://api.githubcopilot.com/mcp/readonly (GitHub MCP, рекомендуемый набор инструментов только для чтения), https://docs.mcp.cloudflare.com/mcp (без авторизации) или http://localhost:8000/mcp (локальный учебный сервер Дня 17, папка mcp-server). Заполняется в режиме 1С:Предприятие.</value>
   </toolTip>
   <minValue xsi:type="core:UndefinedValue"/>
   <maxValue xsi:type="core:UndefinedValue"/>
