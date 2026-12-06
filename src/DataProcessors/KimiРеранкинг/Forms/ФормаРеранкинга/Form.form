@@ -302,7 +302,6 @@
       <editMode>Enter</editMode>
       <extInfo xsi:type="form:InputFieldExtInfo">
         <width>60</width>
-        <maxWidth>60</maxWidth>
         <height>2</height>
         <horizontalStretch>true</horizontalStretch>
         <wrap>true</wrap>
@@ -443,7 +442,6 @@
       <editMode>Enter</editMode>
       <extInfo xsi:type="form:InputFieldExtInfo">
         <width>60</width>
-        <maxWidth>60</maxWidth>
         <height>2</height>
         <horizontalStretch>true</horizontalStretch>
         <wrap>true</wrap>
@@ -795,7 +793,6 @@
       <editMode>Enter</editMode>
       <extInfo xsi:type="form:InputFieldExtInfo">
         <width>60</width>
-        <maxWidth>60</maxWidth>
         <height>6</height>
         <horizontalStretch>true</horizontalStretch>
         <wrap>true</wrap>
@@ -836,7 +833,6 @@
       <editMode>Enter</editMode>
       <extInfo xsi:type="form:InputFieldExtInfo">
         <width>60</width>
-        <maxWidth>60</maxWidth>
         <height>2</height>
         <horizontalStretch>true</horizontalStretch>
         <wrap>true</wrap>
@@ -867,6 +863,9 @@
     <type>UsualGroup</type>
     <extInfo xsi:type="form:UsualGroupExtInfo">
       <group>Vertical</group>
+        <behavior>Collapsible</behavior>
+        <collapsed>true</collapsed>
+        <controlRepresentation>Picture</controlRepresentation>
       <representation>NormalSeparation</representation>
       <showLeftMargin>true</showLeftMargin>
       <united>true</united>
@@ -1658,7 +1657,6 @@
       <editMode>Enter</editMode>
       <extInfo xsi:type="form:InputFieldExtInfo">
         <width>60</width>
-        <maxWidth>60</maxWidth>
         <height>4</height>
         <horizontalStretch>true</horizontalStretch>
         <wrap>true</wrap>
@@ -1704,7 +1702,6 @@
       <editMode>Enter</editMode>
       <extInfo xsi:type="form:InputFieldExtInfo">
         <width>60</width>
-        <maxWidth>60</maxWidth>
         <height>4</height>
         <horizontalStretch>true</horizontalStretch>
         <wrap>true</wrap>
@@ -1735,6 +1732,8 @@
     <type>UsualGroup</type>
     <extInfo xsi:type="form:UsualGroupExtInfo">
       <group>Vertical</group>
+        <behavior>Collapsible</behavior>
+        <controlRepresentation>Picture</controlRepresentation>
       <representation>NormalSeparation</representation>
       <showLeftMargin>true</showLeftMargin>
       <united>true</united>
