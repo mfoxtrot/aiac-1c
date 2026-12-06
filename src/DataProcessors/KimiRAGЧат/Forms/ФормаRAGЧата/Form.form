@@ -612,6 +612,17 @@
               <textEdit>true</textEdit>
             </extInfo>
           </items>
+          <autoCommandBar>
+            <name>ПамятьЗадачиКоманднаяПанель</name>
+            <id>200</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <horizontalAlign>Left</horizontalAlign>
+            <autoFill>false</autoFill>
+          </autoCommandBar>
           <extendedTooltip>
             <name>ПамятьЗадачиРасширеннаяПодсказка</name>
             <id>37</id>
@@ -1038,6 +1049,17 @@
               <textEdit>true</textEdit>
             </extInfo>
           </items>
+          <autoCommandBar>
+            <name>ЧанкиПоискаКоманднаяПанель</name>
+            <id>201</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <horizontalAlign>Left</horizontalAlign>
+            <autoFill>false</autoFill>
+          </autoCommandBar>
           <extendedTooltip>
             <name>ЧанкиПоискаРасширеннаяПодсказка</name>
             <id>61</id>
@@ -1321,6 +1343,17 @@
               <textEdit>true</textEdit>
             </extInfo>
           </items>
+          <autoCommandBar>
+            <name>ИсточникиОтветаКоманднаяПанель</name>
+            <id>202</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <horizontalAlign>Left</horizontalAlign>
+            <autoFill>false</autoFill>
+          </autoCommandBar>
           <extendedTooltip>
             <name>ИсточникиОтветаРасширеннаяПодсказка</name>
             <id>77</id>
@@ -1565,6 +1598,17 @@
               <textEdit>true</textEdit>
             </extInfo>
           </items>
+          <autoCommandBar>
+            <name>ЦитатыОтветаКоманднаяПанель</name>
+            <id>203</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <horizontalAlign>Left</horizontalAlign>
+            <autoFill>false</autoFill>
+          </autoCommandBar>
           <extendedTooltip>
             <name>ЦитатыОтветаРасширеннаяПодсказка</name>
             <id>91</id>
@@ -2395,6 +2439,17 @@
               <textEdit>true</textEdit>
             </extInfo>
           </items>
+          <autoCommandBar>
+            <name>РезультатыПрогонаКоманднаяПанель</name>
+            <id>204</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <horizontalAlign>Left</horizontalAlign>
+            <autoFill>false</autoFill>
+          </autoCommandBar>
           <extendedTooltip>
             <name>РезультатыПрогонаРасширеннаяПодсказка</name>
             <id>139</id>
@@ -2940,6 +2995,34 @@
         <currentRowUse>Auto</currentRowUse>
       </extInfo>
     </items>
+  <autoCommandBar>
+    <name>ФормаКоманднаяПанель</name>
+    <id>-1</id>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <userVisible>
+      <common>true</common>
+    </userVisible>
+    <horizontalAlign>Left</horizontalAlign>
+    <autoFill>true</autoFill>
+  </autoCommandBar>
+  <handlers>
+    <event>OnCreateAtServer</event>
+    <name>ПриСозданииНаСервере</name>
+  </handlers>
+  <handlers>
+    <event>OnClose</event>
+    <name>ПриЗакрытии</name>
+  </handlers>
+  <saveWindowSettings>true</saveWindowSettings>
+  <autoUrl>true</autoUrl>
+  <group>Vertical</group>
+  <autoFillCheck>true</autoFillCheck>
+  <allowFormCustomize>true</allowFormCustomize>
+  <enabled>true</enabled>
+  <verticalScroll>UseIfNecessary</verticalScroll>
+  <showTitle>true</showTitle>
+  <showCloseButton>true</showCloseButton>
 <attributes>
   <name>Объект</name>
   <title>

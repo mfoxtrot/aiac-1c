@@ -401,6 +401,21 @@ Clean или переимпорт, а не поиск ошибки в коде.
   с вложенными `columns`), команды формы в `formCommands` (обработчик — `handler/name`
   = имя процедуры модуля формы), обязательный пустой `commandInterface`.
   Эталон структуры: официальная демо-конфигурация 1С (dt-demo-configuration).
+- **Форм-уровневый блок свойств обязателен (hotfix при приёмке Дня 25)**: после
+  последнего top-level `<items>` и перед `<attributes>` форма несёт блок
+  `autoCommandBar` (ФормаКоманднаяПанель, `id=-1`, `autoFill=true`) → `handlers`
+  событий формы → `saveWindowSettings` → `autoUrl` → `group` (Vertical) →
+  `autoFillCheck` → `allowFormCustomize` → **`enabled`** → `verticalScroll` →
+  `showTitle` → `showCloseButton` (все `true`, у verticalScroll — UseIfNecessary).
+  Форма, сгенерированная без этого блока, открывается в клиенте **со всеми
+  неактивными полями** (вся форма серая, без единой ошибки), а обработчики
+  `ПриСозданииНаСервере`/`ПриЗакрытии` не вызываются вовсе — инициализация
+  молча не выполняется. Диагностика: сравнение top-level скелета с эталоном
+  (ET-разбор: title, items…, autoCommandBar, handlers, saveWindowSettings,
+  autoUrl, group, autoFillCheck, allowFormCustomize, enabled, verticalScroll,
+  showTitle, showCloseButton, attributes…, formCommands…, commandInterface,
+  extInfo). У каждой таблицы — свой `autoCommandBar` (`<Имя>КоманднаяПанель`,
+  `autoFill=false`) после колонок, перед extendedTooltip таблицы.
 - События формы и элементов: блок `<handlers><event>OnCreateAtServer</event><name>ПриСозданииНаСервере</name></handlers>`
   (имена событий английские). На уровне формы — после `<autoCommandBar>`, перед
   `<saveWindowSettings>`; внутри `FormField` — после `dataPath`/`titleLocation`,
