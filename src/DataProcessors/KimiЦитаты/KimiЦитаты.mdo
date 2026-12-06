@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:DataProcessor xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="05fb6769-984e-43db-b7cc-46b94637cb2e">
+  <producedTypes>
+    <objectType typeId="80df603a-d4fb-417c-ae6f-34e24a8d6e7b" valueTypeId="1c08a71d-d6b9-4d94-8162-f55ea0f5f5ce"/>
+    <managerType typeId="3b9206da-b107-4b8d-9b54-cb2b8bb0427d" valueTypeId="b7c54507-699f-45ed-95df-c839a0ebff2c"/>
+  </producedTypes>
+  <name>KimiЦитаты</name>
+  <synonym>
+    <key>ru</key>
+    <value>Цитаты и источники Kimi</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <defaultForm>DataProcessor.KimiЦитаты.Form.ФормаЦитат</defaultForm>
+  <forms uuid="236369b6-10f5-4072-9951-8e79879f735d">
+    <name>ФормаЦитат</name>
+    <synonym>
+      <key>ru</key>
+      <value>Форма цитат</value>
+    </synonym>
+    <usePurposes>PersonalComputer</usePurposes>
+  </forms>
+</mdclass:DataProcessor>
