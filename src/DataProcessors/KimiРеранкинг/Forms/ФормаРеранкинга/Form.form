@@ -372,9 +372,9 @@
       <editMode>Enter</editMode>
       <extInfo xsi:type="form:InputFieldExtInfo">
         <autoMaxWidth>true</autoMaxWidth>
-        <height>2</height>
         <autoMaxHeight>true</autoMaxHeight>
         <horizontalStretch>true</horizontalStretch>
+        <height>2</height>
         <wrap>true</wrap>
         <multiLine>true</multiLine>
         <chooseType>true</chooseType>
@@ -547,9 +547,9 @@
       <editMode>Enter</editMode>
       <extInfo xsi:type="form:InputFieldExtInfo">
         <autoMaxWidth>true</autoMaxWidth>
-        <height>2</height>
         <autoMaxHeight>true</autoMaxHeight>
         <horizontalStretch>true</horizontalStretch>
+        <height>2</height>
         <wrap>true</wrap>
         <multiLine>true</multiLine>
         <chooseType>true</chooseType>
@@ -997,9 +997,9 @@
       <editMode>Enter</editMode>
       <extInfo xsi:type="form:InputFieldExtInfo">
         <autoMaxWidth>true</autoMaxWidth>
-        <height>6</height>
         <autoMaxHeight>true</autoMaxHeight>
         <horizontalStretch>true</horizontalStretch>
+        <height>6</height>
         <wrap>true</wrap>
         <multiLine>true</multiLine>
         <chooseType>true</chooseType>
@@ -1048,9 +1048,9 @@
       <editMode>Enter</editMode>
       <extInfo xsi:type="form:InputFieldExtInfo">
         <autoMaxWidth>true</autoMaxWidth>
-        <height>2</height>
         <autoMaxHeight>true</autoMaxHeight>
         <horizontalStretch>true</horizontalStretch>
+        <height>2</height>
         <wrap>true</wrap>
         <multiLine>true</multiLine>
         <chooseType>true</chooseType>
@@ -2096,9 +2096,9 @@
       <editMode>Enter</editMode>
       <extInfo xsi:type="form:InputFieldExtInfo">
         <autoMaxWidth>true</autoMaxWidth>
-        <height>4</height>
         <autoMaxHeight>true</autoMaxHeight>
         <horizontalStretch>true</horizontalStretch>
+        <height>4</height>
         <wrap>true</wrap>
         <multiLine>true</multiLine>
         <chooseType>true</chooseType>
@@ -2152,9 +2152,9 @@
       <editMode>Enter</editMode>
       <extInfo xsi:type="form:InputFieldExtInfo">
         <autoMaxWidth>true</autoMaxWidth>
-        <height>4</height>
         <autoMaxHeight>true</autoMaxHeight>
         <horizontalStretch>true</horizontalStretch>
+        <height>4</height>
         <wrap>true</wrap>
         <multiLine>true</multiLine>
         <chooseType>true</chooseType>

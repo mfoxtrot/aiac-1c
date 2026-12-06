@@ -414,6 +414,15 @@ Clean или переимпорт, а не поиск ошибки в коде.
   (пустой блок допустим).
 - Числовой реквизит формы: в `valueType` атрибута —
   `<numberQualifiers><precision>10</precision><scale>0</scale><nonNegative>true</nonNegative></numberQualifiers>`.
+- **Порядок свойств в `InputFieldExtInfo` критичен для многострочных полей
+  (День 23)**: `height` обязана идти ПОСЛЕ `autoMaxHeight` и
+  `horizontalStretch` — канон (по рабочему readOnly-полю `СтатусОдиночного`
+  формы Дня 22): `autoMaxWidth, autoMaxHeight, horizontalStretch, height,
+  wrap, multiLine, chooseType, typeDomainEnabled, textEdit`. Если `height`
+  стоит сразу после `autoMaxWidth`, платформа молча игнорирует её — поле
+  рендерится однострочным при любой заданной высоте (ни ошибки загрузки,
+  ни сообщений). Диагностика — сравнение порядка свойств с рабочим полем;
+  лечение — переупорядочить по канону.
 - `id` элементов формы уникальны только в рамках своего вида: `items`, `attributes`,
   `formCommands` — независимые пространства (в эталоне у атрибута и элемента
   совпадают id).
