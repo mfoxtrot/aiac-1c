@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonCommand xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="6950ac08-63eb-469a-b535-7b2d76597f05">
+  <name>KimiЦитаты</name>
+  <synonym>
+    <key>ru</key>
+    <value>Цитаты и источники Kimi</value>
+  </synonym>
+  <group>NavigationPanelOrdinary</group>
+  <commandParameterType/>
+  <representation>Auto</representation>
+  <toolTip>
+    <key>ru</key>
+    <value>Открывает RAG с обязательными источниками и цитатами (День 24): строгий JSON-ответ (ответ + источники source/section/chunk_id + дословные цитаты), кодовая сверка цитат с чанками, режим «не знаю» при слабом контексте (порог релевантности), проверка на 10 контрольных вопросах и 5 вопросах-ловушках</value>
+  </toolTip>
+</mdclass:CommonCommand>

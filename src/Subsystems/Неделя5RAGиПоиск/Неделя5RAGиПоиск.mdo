@@ -10,4 +10,5 @@
   <content>CommonCommand.KimiИндексация</content>
   <content>CommonCommand.KimiRAG</content>
   <content>CommonCommand.KimiРеранкинг</content>
+  <content>CommonCommand.KimiЦитаты</content>
 </mdclass:Subsystem>
