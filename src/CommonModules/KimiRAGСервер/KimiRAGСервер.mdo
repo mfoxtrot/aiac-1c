@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="0505f5f1-6b50-43a6-95f3-14b4676a12d5">
+  <name>KimiRAGСервер</name>
+  <synonym>
+    <key>ru</key>
+    <value>RAG-запросы Kimi сервер</value>
+  </synonym>
+  <comment>Первый RAG-запрос (День 22): вопрос → эмбеддинг вопроса (gemini-embedding-001, та же модель, что у индекса) → косинусная близость перебором по чанкам регистра KimiИндексДокументов → топ-N чанков → объединение с вопросом → запрос к LLM (KimiAPIСервер.ВыполнитьЗапрос). Реестр 10 контрольных вопросов с ожиданиями и документами ответов, детерминированная проверка попадания документа в выдачу (ранг по метаданным, без модели), оценка ответов судьёй (gemini-3.5-flash-lite, прецедент Дней 10-15)</comment>
+  <server>true</server>
+  <serverCall>true</serverCall>
+</mdclass:CommonModule>
