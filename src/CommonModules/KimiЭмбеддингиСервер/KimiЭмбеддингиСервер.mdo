@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="e74eca5d-1851-49f7-9248-bdb66359d359">
+  <name>KimiЭмбеддингиСервер</name>
+  <synonym>
+    <key>ru</key>
+    <value>Эмбеддинги Kimi сервер</value>
+  </synonym>
+  <comment>Эмбеддинги для индекса документов (День 21): вызовы модели эмбеддингов Gemini (gemini-embedding-001, OpenAI-совместимый endpoint Google AI Studio, ключ — константа GeminiApiKey), батчи с ограничением по числу текстов и оценке токенов (бесплатный тариф ~30 тыс. TPM), диагностика доступности провайдеров (у глобальной платформы Kimi endpoint эмбеддингов не подтверждён — точка смены ПровайдерЭмбеддингов)</comment>
+  <server>true</server>
+  <serverCall>true</serverCall>
+</mdclass:CommonModule>

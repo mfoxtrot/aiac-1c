@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonCommand xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="d3baa441-2a3c-4aec-96c0-c777512d07bb">
+  <name>KimiИндексация</name>
+  <synonym>
+    <key>ru</key>
+    <value>Индексация документов Kimi</value>
+  </synonym>
+  <group>NavigationPanelOrdinary</group>
+  <commandParameterType/>
+  <representation>Auto</representation>
+  <toolTip>
+    <key>ru</key>
+    <value>Открывает индексацию документов: корпус репозитория, две стратегии нарезки (fixed/struct), эмбеддинги Gemini, сравнение стратегий и экспорт индекса в JSON</value>
+  </toolTip>
+</mdclass:CommonCommand>

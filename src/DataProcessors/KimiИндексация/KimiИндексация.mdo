@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:DataProcessor xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="c9685b71-d8e5-4a11-86e4-d33a85fa70cd">
+  <producedTypes>
+    <objectType typeId="73d14778-88cb-4a8b-8734-678adf9601c5" valueTypeId="7837d641-3441-48de-b2e4-97c0f679fc53"/>
+    <managerType typeId="9980b649-358d-439d-a549-c8b38c2374e1" valueTypeId="d3a71896-18f8-4feb-bd5d-cc1ca17bdc32"/>
+  </producedTypes>
+  <name>KimiИндексация</name>
+  <synonym>
+    <key>ru</key>
+    <value>Индексация документов Kimi</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <defaultForm>DataProcessor.KimiИндексация.Form.ФормаИндексации</defaultForm>
+  <forms uuid="4c68b348-a635-4e85-95bd-68748b36dc55">
+    <name>ФормаИндексации</name>
+    <synonym>
+      <key>ru</key>
+      <value>Форма индексации</value>
+    </synonym>
+    <usePurposes>PersonalComputer</usePurposes>
+  </forms>
+</mdclass:DataProcessor>
