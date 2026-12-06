@@ -8,4 +8,5 @@
   <comment>Пятая неделя курса (День 21 и далее): RAG и семантический поиск — индексация документов (чанкинг двумя стратегиями, эмбеддинги, локальный индекс с метаданными), далее поиск по индексу и ответы с источниками</comment>
   <includeInCommandInterface>true</includeInCommandInterface>
   <content>CommonCommand.KimiИндексация</content>
+  <content>CommonCommand.KimiRAG</content>
 </mdclass:Subsystem>

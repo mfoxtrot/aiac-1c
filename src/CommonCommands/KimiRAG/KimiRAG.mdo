@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonCommand xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="088f9f40-7c26-46ec-ba18-e4d236d62a20">
+  <name>KimiRAG</name>
+  <synonym>
+    <key>ru</key>
+    <value>RAG-запросы Kimi</value>
+  </synonym>
+  <group>NavigationPanelOrdinary</group>
+  <commandParameterType/>
+  <representation>Auto</representation>
+  <toolTip>
+    <key>ru</key>
+    <value>Открывает первый RAG-запрос: вопрос → поиск релевантных чанков по индексу → объединение с вопросом → запрос к LLM; два режима (с RAG / без RAG), 10 контрольных вопросов и разбор ошибок на промахи поиска и генерации</value>
+  </toolTip>
+</mdclass:CommonCommand>

@@ -49,6 +49,7 @@
   <commonModules>CommonModule.KimiAPIСервер</commonModules>
   <commonModules>CommonModule.KimiMCPSервер</commonModules>
   <commonModules>CommonModule.KimiMCPОркестрацияСервер</commonModules>
+  <commonModules>CommonModule.KimiRAGСервер</commonModules>
   <commonModules>CommonModule.KimiАгентИнструменты</commonModules>
   <commonModules>CommonModule.KimiАгентСервер</commonModules>
   <commonModules>CommonModule.KimiИнвариантыСервер</commonModules>
@@ -66,6 +67,7 @@
   <commonModules>CommonModule.KimiЭмбеддингиСервер</commonModules>
   <scheduledJobs>ScheduledJob.KimiПланировщикСборДанных</scheduledJobs>
   <scheduledJobs>ScheduledJob.KimiПланировщикСборОтчета</scheduledJobs>
+  <commonCommands>CommonCommand.KimiRAG</commonCommands>
   <commonCommands>CommonCommand.KimiАгент</commonCommands>
   <commonCommands>CommonCommand.KimiИндексация</commonCommands>
   <commonCommands>CommonCommand.KimiМодели</commonCommands>
@@ -91,6 +93,7 @@
   <enums>Enum.KimiУсилиеРассуждения</enums>
   <reports>Report.KimiИтогиМоделей</reports>
   <reports>Report.KimiРезультатыРассуждений</reports>
+  <dataProcessors>DataProcessor.KimiRAG</dataProcessors>
   <dataProcessors>DataProcessor.KimiАгент</dataProcessors>
   <dataProcessors>DataProcessor.KimiИндексация</dataProcessors>
   <dataProcessors>DataProcessor.KimiМодели</dataProcessors>
