@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonCommand xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="52da11a6-3d37-46df-8f5c-5fad8e6be381">
+  <name>KimiРеранкинг</name>
+  <synonym>
+    <key>ru</key>
+    <value>Реранкинг и фильтрация Kimi</value>
+  </synonym>
+  <group>NavigationPanelOrdinary</group>
+  <commandParameterType/>
+  <representation>Auto</representation>
+  <toolTip>
+    <key>ru</key>
+    <value>Открывает конвейер поиска Дня 23: второй этап после векторного поиска (порог similarity + LLM-реранкер), лексический поиск BM25 со слиянием RRF, переформулировка запроса; прогон 15 контрольных вопросов × 4 варианта × 2 стратегии индекса с детерминированными метриками</value>
+  </toolTip>
+</mdclass:CommonCommand>

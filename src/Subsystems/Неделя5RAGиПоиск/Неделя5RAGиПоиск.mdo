@@ -9,4 +9,5 @@
   <includeInCommandInterface>true</includeInCommandInterface>
   <content>CommonCommand.KimiИндексация</content>
   <content>CommonCommand.KimiRAG</content>
+  <content>CommonCommand.KimiРеранкинг</content>
 </mdclass:Subsystem>
