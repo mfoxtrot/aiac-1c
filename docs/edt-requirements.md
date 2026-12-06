@@ -414,14 +414,17 @@ Clean или переимпорт, а не поиск ошибки в коде.
   (пустой блок допустим).
 - Числовой реквизит формы: в `valueType` атрибута —
   `<numberQualifiers><precision>10</precision><scale>0</scale><nonNegative>true</nonNegative></numberQualifiers>`.
-- **Многострочное поле ввода требует явного `<titleLocation>None</titleLocation>`
-  (День 23)**: без него (умолчание Auto) поле рендерится ОДНОСТРОЧНЫМ при любых
-  height/wrap/multiLine — молча, без ошибок загрузки. Эталон — readOnly-поля
-  `ВыводыАналитика`/`ТокеныПанель`/`СлоиПанель` и редактируемое `ВводСообщения`
-  формы агента (у всех titleLocation=None). Порядок свойств extInfo,
-  `textEdit`, `autoMaxHeight`, `autoMaxWidth` — ни при чём (проверено перебором
-  на приёмке Дня 23; первая гипотеза про порядок `height` была неверна —
-  сама EDT пишет height сразу после autoMaxWidth).
+- **Многострочное поле ввода: `autoMaxWidth` в extInfo ЗАПРЕЩЁН (День 23)**:
+  с ним поле рендерится ОДНОСТРОЧНЫМ при любых height/wrap/multiLine — молча,
+  без ошибок загрузки. Эталонные многострочные поля (`ВыводыАналитика`,
+  `ТокеныПанель`, `ВводСообщения` формы агента) autoMaxWidth НЕ содержат;
+  канон их extInfo: `height, autoMaxHeight, horizontalStretch, wrap,
+  multiLine, chooseType, typeDomainEnabled` (+`textEdit` у редактируемого)
+  и `<titleLocation>None</titleLocation>` у самого поля. Диагностика —
+  сравнением extInfo с эталонным полем, а не перебором свойств по одному
+  (на приёмке Дня 23 сожжено три итерации: порядок height и titleLocation
+  по отдельности не лечили; autoMaxWidth — корень, подтверждён полным
+  совпадением с эталоном).
 - `id` элементов формы уникальны только в рамках своего вида: `items`, `attributes`,
   `formCommands` — независимые пространства (в эталоне у атрибута и элемента
   совпадают id).
