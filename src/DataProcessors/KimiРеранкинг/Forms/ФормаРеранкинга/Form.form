@@ -1343,6 +1343,7 @@
           <horizontalAlign>Left</horizontalAlign>
         </extInfo>
       </extendedTooltip>
+      <horizontalStretch>true</horizontalStretch>
       <heightInTableRows>3</heightInTableRows>
       <header>true</header>
       <headerHeight>1</headerHeight>
