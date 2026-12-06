@@ -300,10 +300,9 @@
       </contextMenu>
       <type>InputField</type>
       <editMode>Enter</editMode>
-      <extInfo xsi:type="form:InputFieldExtInfo">        <width>60</width>
-
+      <extInfo xsi:type="form:InputFieldExtInfo">
+        <width>60</width>
         <height>2</height>
-        <autoMaxHeight>true</autoMaxHeight>
         <horizontalStretch>true</horizontalStretch>
         <wrap>true</wrap>
         <multiLine>true</multiLine>
@@ -441,10 +440,9 @@
       <type>InputField</type>
       <readOnly>true</readOnly>
       <editMode>Enter</editMode>
-      <extInfo xsi:type="form:InputFieldExtInfo">        <width>60</width>
-
+      <extInfo xsi:type="form:InputFieldExtInfo">
+        <width>60</width>
         <height>2</height>
-        <autoMaxHeight>true</autoMaxHeight>
         <horizontalStretch>true</horizontalStretch>
         <wrap>true</wrap>
         <multiLine>true</multiLine>
@@ -793,10 +791,9 @@
       <type>InputField</type>
       <readOnly>true</readOnly>
       <editMode>Enter</editMode>
-      <extInfo xsi:type="form:InputFieldExtInfo">        <width>60</width>
-
+      <extInfo xsi:type="form:InputFieldExtInfo">
+        <width>60</width>
         <height>6</height>
-        <autoMaxHeight>true</autoMaxHeight>
         <horizontalStretch>true</horizontalStretch>
         <wrap>true</wrap>
         <multiLine>true</multiLine>
@@ -834,10 +831,9 @@
       <type>InputField</type>
       <readOnly>true</readOnly>
       <editMode>Enter</editMode>
-      <extInfo xsi:type="form:InputFieldExtInfo">        <width>60</width>
-
+      <extInfo xsi:type="form:InputFieldExtInfo">
+        <width>60</width>
         <height>2</height>
-        <autoMaxHeight>true</autoMaxHeight>
         <horizontalStretch>true</horizontalStretch>
         <wrap>true</wrap>
         <multiLine>true</multiLine>
@@ -1656,10 +1652,9 @@
       <type>InputField</type>
       <readOnly>true</readOnly>
       <editMode>Enter</editMode>
-      <extInfo xsi:type="form:InputFieldExtInfo">        <width>60</width>
-
+      <extInfo xsi:type="form:InputFieldExtInfo">
+        <width>60</width>
         <height>4</height>
-        <autoMaxHeight>true</autoMaxHeight>
         <horizontalStretch>true</horizontalStretch>
         <wrap>true</wrap>
         <multiLine>true</multiLine>
@@ -1702,10 +1697,9 @@
       <type>InputField</type>
       <readOnly>true</readOnly>
       <editMode>Enter</editMode>
-      <extInfo xsi:type="form:InputFieldExtInfo">        <width>60</width>
-
+      <extInfo xsi:type="form:InputFieldExtInfo">
+        <width>60</width>
         <height>4</height>
-        <autoMaxHeight>true</autoMaxHeight>
         <horizontalStretch>true</horizontalStretch>
         <wrap>true</wrap>
         <multiLine>true</multiLine>
