@@ -73,6 +73,7 @@
   <commonCommands>CommonCommand.KimiМодели</commonCommands>
   <commonCommands>CommonCommand.KimiПланировщик</commonCommands>
   <commonCommands>CommonCommand.KimiРассуждение</commonCommands>
+  <commonCommands>CommonCommand.KimiРеранкинг</commonCommands>
   <commonCommands>CommonCommand.KimiТемпература</commonCommands>
   <commonCommands>CommonCommand.KimiЧат</commonCommands>
   <constants>Constant.GeminiApiKey</constants>
@@ -99,6 +100,7 @@
   <dataProcessors>DataProcessor.KimiМодели</dataProcessors>
   <dataProcessors>DataProcessor.KimiПланировщик</dataProcessors>
   <dataProcessors>DataProcessor.KimiРассуждение</dataProcessors>
+  <dataProcessors>DataProcessor.KimiРеранкинг</dataProcessors>
   <dataProcessors>DataProcessor.KimiТемпература</dataProcessors>
   <dataProcessors>DataProcessor.KimiЧат</dataProcessors>
   <informationRegisters>InformationRegister.KimiЖурналПланировщика</informationRegisters>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:DataProcessor xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="929d70cd-bad1-45be-9c7e-3c4c5f6e39e0">
+  <producedTypes>
+    <objectType typeId="83828969-7ba6-4e2d-b92f-7e75d49d3297" valueTypeId="849d1867-adf2-409c-a395-71a02ef334de"/>
+    <managerType typeId="590d5a1b-3c13-42c1-9607-663ed98ee6d4" valueTypeId="f9911ae2-07ab-47d8-8587-a47958e94d1e"/>
+  </producedTypes>
+  <name>KimiРеранкинг</name>
+  <synonym>
+    <key>ru</key>
+    <value>Реранкинг и фильтрация Kimi</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <defaultForm>DataProcessor.KimiРеранкинг.Form.ФормаРеранкинга</defaultForm>
+  <forms uuid="ca2800d9-ed92-4b81-9a5e-7468cc8d9690">
+    <name>ФормаРеранкинга</name>
+    <synonym>
+      <key>ru</key>
+      <value>Форма реранкинга</value>
+    </synonym>
+    <usePurposes>PersonalComputer</usePurposes>
+  </forms>
+</mdclass:DataProcessor>
