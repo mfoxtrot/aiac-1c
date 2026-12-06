@@ -2041,6 +2041,7 @@
           <horizontalAlign>Left</horizontalAlign>
         </extInfo>
       </extendedTooltip>
+      <horizontalStretch>true</horizontalStretch>
       <heightInTableRows>8</heightInTableRows>
       <header>true</header>
       <headerHeight>1</headerHeight>
@@ -2094,7 +2095,7 @@
       <editMode>Enter</editMode>
       <extInfo xsi:type="form:InputFieldExtInfo">
         <autoMaxWidth>true</autoMaxWidth>
-        <height>5</height>
+        <height>4</height>
         <autoMaxHeight>true</autoMaxHeight>
         <horizontalStretch>true</horizontalStretch>
         <wrap>true</wrap>
@@ -2150,7 +2151,7 @@
       <editMode>Enter</editMode>
       <extInfo xsi:type="form:InputFieldExtInfo">
         <autoMaxWidth>true</autoMaxWidth>
-        <height>6</height>
+        <height>4</height>
         <autoMaxHeight>true</autoMaxHeight>
         <horizontalStretch>true</horizontalStretch>
         <wrap>true</wrap>
