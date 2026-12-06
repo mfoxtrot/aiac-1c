@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="317d11bc-c400-4c9a-bc49-97b5c4f68133">
+  <name>KimiИндексацияСервер</name>
+  <synonym>
+    <key>ru</key>
+    <value>Индексация документов Kimi сервер</value>
+  </synonym>
+  <comment>Индексация документов (День 21): чтение корпуса (docs/*.md, AGENTS.md, src/**/*.bsl, mcp-server/server.py), две стратегии нарезки на чанки (fixed — фиксированный размер с перекрытием; struct — по заголовкам markdown / процедурам BSL / функциям Python), метаданные и метрики нарушений границ (предложение/функция/список/таблица/без контекста), запись в регистр KimiИндексДокументов (обе версии индекса), пакеты чанков без векторов для клиентского цикла эмбеддингов, экспорт версий в JSON-файлы</comment>
+  <server>true</server>
+  <serverCall>true</serverCall>
+</mdclass:CommonModule>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Subsystem xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="9df11043-d938-445a-aa07-058ff1155173">
+  <name>Неделя5RAGиПоиск</name>
+  <synonym>
+    <key>ru</key>
+    <value>RAG и поиск</value>
+  </synonym>
+  <comment>Пятая неделя курса (День 21 и далее): RAG и семантический поиск — индексация документов (чанкинг двумя стратегиями, эмбеддинги, локальный индекс с метаданными), далее поиск по индексу и ответы с источниками</comment>
+  <includeInCommandInterface>true</includeInCommandInterface>
+  <content>CommonCommand.KimiИндексация</content>
+</mdclass:Subsystem>

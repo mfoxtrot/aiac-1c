@@ -43,6 +43,7 @@
   <subsystems>Subsystem.Неделя2ПервыйАгент</subsystems>
   <subsystems>Subsystem.Неделя3MemoryAndState</subsystems>
   <subsystems>Subsystem.Неделя4MCPиИнтеграции</subsystems>
+  <subsystems>Subsystem.Неделя5RAGиПоиск</subsystems>
   <styleItems>StyleItem.KimiЦветМодели</styleItems>
   <styleItems>StyleItem.KimiЦветПользователя</styleItems>
   <commonModules>CommonModule.KimiAPIСервер</commonModules>
@@ -51,6 +52,7 @@
   <commonModules>CommonModule.KimiАгентИнструменты</commonModules>
   <commonModules>CommonModule.KimiАгентСервер</commonModules>
   <commonModules>CommonModule.KimiИнвариантыСервер</commonModules>
+  <commonModules>CommonModule.KimiИндексацияСервер</commonModules>
   <commonModules>CommonModule.KimiКонтекстСервер</commonModules>
   <commonModules>CommonModule.KimiМоделиСервер</commonModules>
   <commonModules>CommonModule.KimiПамятьСервер</commonModules>
@@ -61,9 +63,11 @@
   <commonModules>CommonModule.KimiТемператураСервер</commonModules>
   <commonModules>CommonModule.KimiТокеныСервер</commonModules>
   <commonModules>CommonModule.KimiЧатыАгентаСервер</commonModules>
+  <commonModules>CommonModule.KimiЭмбеддингиСервер</commonModules>
   <scheduledJobs>ScheduledJob.KimiПланировщикСборДанных</scheduledJobs>
   <scheduledJobs>ScheduledJob.KimiПланировщикСборОтчета</scheduledJobs>
   <commonCommands>CommonCommand.KimiАгент</commonCommands>
+  <commonCommands>CommonCommand.KimiИндексация</commonCommands>
   <commonCommands>CommonCommand.KimiМодели</commonCommands>
   <commonCommands>CommonCommand.KimiПланировщик</commonCommands>
   <commonCommands>CommonCommand.KimiРассуждение</commonCommands>
@@ -88,12 +92,14 @@
   <reports>Report.KimiИтогиМоделей</reports>
   <reports>Report.KimiРезультатыРассуждений</reports>
   <dataProcessors>DataProcessor.KimiАгент</dataProcessors>
+  <dataProcessors>DataProcessor.KimiИндексация</dataProcessors>
   <dataProcessors>DataProcessor.KimiМодели</dataProcessors>
   <dataProcessors>DataProcessor.KimiПланировщик</dataProcessors>
   <dataProcessors>DataProcessor.KimiРассуждение</dataProcessors>
   <dataProcessors>DataProcessor.KimiТемпература</dataProcessors>
   <dataProcessors>DataProcessor.KimiЧат</dataProcessors>
   <informationRegisters>InformationRegister.KimiЖурналПланировщика</informationRegisters>
+  <informationRegisters>InformationRegister.KimiИндексДокументов</informationRegisters>
   <informationRegisters>InformationRegister.РезультатыМоделейKimi</informationRegisters>
   <informationRegisters>InformationRegister.РезультатыРассужденийKimi</informationRegisters>
   <informationRegisters>InformationRegister.РезультатыТемпературыKimi</informationRegisters>
