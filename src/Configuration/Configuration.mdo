@@ -68,6 +68,7 @@
   <scheduledJobs>ScheduledJob.KimiПланировщикСборДанных</scheduledJobs>
   <scheduledJobs>ScheduledJob.KimiПланировщикСборОтчета</scheduledJobs>
   <commonCommands>CommonCommand.KimiRAG</commonCommands>
+  <commonCommands>CommonCommand.KimiRAGЧат</commonCommands>
   <commonCommands>CommonCommand.KimiАгент</commonCommands>
   <commonCommands>CommonCommand.KimiИндексация</commonCommands>
   <commonCommands>CommonCommand.KimiМодели</commonCommands>
@@ -96,6 +97,7 @@
   <reports>Report.KimiИтогиМоделей</reports>
   <reports>Report.KimiРезультатыРассуждений</reports>
   <dataProcessors>DataProcessor.KimiRAG</dataProcessors>
+  <dataProcessors>DataProcessor.KimiRAGЧат</dataProcessors>
   <dataProcessors>DataProcessor.KimiАгент</dataProcessors>
   <dataProcessors>DataProcessor.KimiИндексация</dataProcessors>
   <dataProcessors>DataProcessor.KimiМодели</dataProcessors>

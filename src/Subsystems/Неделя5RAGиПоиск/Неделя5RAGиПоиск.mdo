@@ -11,4 +11,5 @@
   <content>CommonCommand.KimiRAG</content>
   <content>CommonCommand.KimiРеранкинг</content>
   <content>CommonCommand.KimiЦитаты</content>
+  <content>CommonCommand.KimiRAGЧат</content>
 </mdclass:Subsystem>
