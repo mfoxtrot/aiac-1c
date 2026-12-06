@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:DataProcessor xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="acb4bcc5-a8ae-411a-849d-4c5c1625a81a">
+  <producedTypes>
+    <objectType typeId="28bc31b6-abd4-40d8-833b-5f77ff463601" valueTypeId="c7d657a7-45fa-4201-a4bc-4fa5d5fa8478"/>
+    <managerType typeId="9d39548f-bbca-4fe1-8fa1-75c1d991f98f" valueTypeId="5f1ac094-aa4d-4faa-8c55-5572156fb58e"/>
+  </producedTypes>
+  <name>KimiRAGЧат</name>
+  <synonym>
+    <key>ru</key>
+    <value>RAG-чат Kimi</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <defaultForm>DataProcessor.KimiRAGЧат.Form.ФормаRAGЧата</defaultForm>
+  <forms uuid="7c5764ee-40ef-4c4b-8835-fb28295b25f6">
+    <name>ФормаRAGЧата</name>
+    <synonym>
+      <key>ru</key>
+      <value>Форма RAG-чата</value>
+    </synonym>
+    <usePurposes>PersonalComputer</usePurposes>
+  </forms>
+</mdclass:DataProcessor>
