@@ -277,6 +277,7 @@
       <dataPath xsi:type="form:DataPath">
         <segments>Вопрос</segments>
       </dataPath>
+      <titleLocation>None</titleLocation>
       <toolTip>
         <key>ru</key>
         <value>Вопрос по базе знаний проекта; кнопка «Найти варианты» строит 4 выдачи конвейера</value>
@@ -416,6 +417,7 @@
       <dataPath xsi:type="form:DataPath">
         <segments>ПереформулированныйЗапрос</segments>
       </dataPath>
+      <titleLocation>None</titleLocation>
       <toolTip>
         <key>ru</key>
         <value>Запрос, который лёгкая модель составила по вопросу для варианта «переформулировка»</value>
@@ -768,6 +770,7 @@
       <dataPath xsi:type="form:DataPath">
         <segments>ДеталиВарианта</segments>
       </dataPath>
+      <titleLocation>None</titleLocation>
       <toolTip>
         <key>ru</key>
         <value>Финальная выдача выбранного варианта: ранг, источник, раздел и оценки (близость / BM25 / RRF / реранк)</value>
@@ -814,6 +817,7 @@
       <dataPath xsi:type="form:DataPath">
         <segments>СтатусОдиночного</segments>
       </dataPath>
+      <titleLocation>None</titleLocation>
       <extendedTooltip>
         <name>СтатусОдиночногоРасширеннаяПодсказка</name>
         <id>61</id>
@@ -1631,6 +1635,7 @@
       <dataPath xsi:type="form:DataPath">
         <segments>ИтогПрогона</segments>
       </dataPath>
+      <titleLocation>None</titleLocation>
       <toolTip>
         <key>ru</key>
         <value>Сводка «вариант × стратегия»: на скольких вопросах нужный чанк попал в выдачу, сколько мусорных чанков осталось в контексте, вердикт по стратегии нарезки</value>
@@ -1676,6 +1681,7 @@
       <dataPath xsi:type="form:DataPath">
         <segments>ДеталиВыдачиДетали</segments>
       </dataPath>
+      <titleLocation>None</titleLocation>
       <toolTip>
         <key>ru</key>
         <value>Финальная выдача выбранной строки результатов (что ушло бы в контекст LLM)</value>
