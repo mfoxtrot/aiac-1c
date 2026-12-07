@@ -1,0 +1,128 @@
+размер модели qwen3:32b на диске: 19265.4 МБ
+== ram: RAM во время генерации ==
+пик RSS процессов ollama*: 93.0 МБ (сэмплов: 111)
+VRAM: база 986.0 МБ -> пик 3219.0 МБ (дельта 2233.0 МБ, сэмплов: 111)
+{
+  "wall_s": 110.25,
+  "load_s": 31.22,
+  "eval_count": 100,
+  "tok_per_s": 1.38,
+  "prompt_tokens": 67,
+  "prompt_tok_per_s": 14.28,
+  "done": true,
+  "response_head": ""
+}
+== grid: 3 уровня сложности, холодный и тёплый старт ==
+
+-- simple --
+  холодный: wall=106.67s load=30.36s tok/s=1.42 prompt_tok=24
+  тёплый:   wall=69.38s load=0.02s tok/s=1.5
+
+-- middle --
+  холодный: wall=104.57s load=29.7s tok/s=1.47 prompt_tok=67
+  тёплый:   wall=72.72s load=0.01s tok/s=1.43
+
+-- hard --
+  холодный: wall=106.03s load=29.48s tok/s=1.44 prompt_tok=226
+  тёплый:   wall=71.45s load=0.01s tok/s=1.45
+
+{
+  "simple": {
+    "cold": {
+      "wall_s": 106.67,
+      "load_s": 30.36,
+      "eval_count": 100,
+      "tok_per_s": 1.42,
+      "prompt_tokens": 24,
+      "prompt_tok_per_s": 5.95,
+      "done": true,
+      "response_head": ""
+    },
+    "warm": {
+      "wall_s": 69.38,
+      "load_s": 0.02,
+      "eval_count": 100,
+      "tok_per_s": 1.5,
+      "prompt_tokens": 24,
+      "prompt_tok_per_s": 38.7,
+      "done": true,
+      "response_head": ""
+    }
+  },
+  "middle": {
+    "cold": {
+      "wall_s": 104.57,
+      "load_s": 29.7,
+      "eval_count": 100,
+      "tok_per_s": 1.47,
+      "prompt_tokens": 67,
+      "prompt_tok_per_s": 14.53,
+      "done": true,
+      "response_head": ""
+    },
+    "warm": {
+      "wall_s": 72.72,
+      "load_s": 0.01,
+      "eval_count": 100,
+      "tok_per_s": 1.43,
+      "prompt_tokens": 67,
+      "prompt_tok_per_s": 101.73,
+      "done": true,
+      "response_head": ""
+    }
+  },
+  "hard": {
+    "cold": {
+      "wall_s": 106.03,
+      "load_s": 29.48,
+      "eval_count": 100,
+      "tok_per_s": 1.44,
+      "prompt_tokens": 226,
+      "prompt_tok_per_s": 46.02,
+      "done": true,
+      "response_head": ""
+    },
+    "warm": {
+      "wall_s": 71.45,
+      "load_s": 0.01,
+      "eval_count": 100,
+      "tok_per_s": 1.45,
+      "prompt_tokens": 226,
+      "prompt_tok_per_s": 353.36,
+      "done": true,
+      "response_head": ""
+    }
+  }
+}
+== prompt: короткий vs длинный ==
+короткий: prompt_tok=24, обработка промпта: 6.18 tok/s, генерация: 1.48 tok/s
+длинный:  prompt_tok=2050, обработка промпта: 86.23 tok/s, генерация: 1.14 tok/s
+{
+  "short": {
+    "wall_s": 103.26,
+    "load_s": 29.71,
+    "eval_count": 100,
+    "tok_per_s": 1.48,
+    "prompt_tokens": 24,
+    "prompt_tok_per_s": 6.18,
+    "done": true,
+    "response_head": ""
+  },
+  "long": {
+    "wall_s": 113.51,
+    "load_s": 0.02,
+    "eval_count": 100,
+    "tok_per_s": 1.14,
+    "prompt_tokens": 2050,
+    "prompt_tok_per_s": 86.23,
+    "done": true,
+    "response_head": ""
+  }
+}
+== ctx: граница контекста num_ctx ==
+размер | статус | wall_s | tok/s | примечание
+2048 | ok | 108.76 | 1.45 | 
+4096 | ok | 110.74 | 1.41 | 
+8192 | ok | 108.42 | 1.46 | 
+16384 | ok | 110.43 | 1.42 | 
+32768 | ok | 134.17 | 1.36 | 
