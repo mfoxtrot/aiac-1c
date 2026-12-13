@@ -739,6 +739,7 @@
 	|.error { font-size: 11px; color: #8c1d18; background: #fce8e6; border: 1px solid #d93025;
 	|	border-radius: 6px; padding: 4px 6px; margin-top: 5px; }
 	|.meta { font-size: 10px; color: #666666; margin-top: 3px; }
+	|.stats { font-size: 10px; color: #555555; border-top: 1px dashed #b0bec5; padding-top: 3px; margin-top: 5px; }
 	|.time { font-size: 10px; color: #888888; margin-top: 3px; text-align: right; }
 	|</style></head><body><div id=""chat"">";
 
@@ -789,7 +790,7 @@
 	КонецЕсли;
 
 	Если ЗначениеЗаполнено(СтрокаИстории.Метрики) Тогда
-		Блок = Блок + СтрШаблон("<div class=""meta"">%1</div>", ЭкранироватьHTML(СтрокаИстории.Метрики));
+		Блок = Блок + СтрШаблон("<div class=""stats"">%1</div>", ЭкранироватьHTML(СтрокаИстории.Метрики));
 	КонецЕсли;
 
 	Блок = Блок + СтрШаблон("<div class=""time"">%1</div></div></div>", Момент);
