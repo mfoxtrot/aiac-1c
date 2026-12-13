@@ -198,6 +198,9 @@ num_ctx=32768) — настоящее давление на KV:
 
 ```bash
 # сервер (если не запущен): ollama serve
+# видео-демо одним файлом (7 сцен с паузами, баннерами, подсказками к Task Manager):
+local-llm/demo_day26.bat
+# интерактивные замеры:
 python local-llm/bench.py smoke qwen3:4b   # дымовой тест CLI + HTTP
 python local-llm/bench.py grid qwen3:4b    # 3 сложности, холодный/тёплый
 python local-llm/bench.py prompt qwen3:4b  # короткий vs длинный промпт
@@ -211,3 +214,8 @@ python local-llm/boundary_ctx.py           # граница заполненно
 
 Сырые логи замеров: `local-llm/results-qwen3-{4b,8b,14b,32b}.txt`,
 `results-mem.txt`, `results-boundary-ctx.txt`.
+
+Уточнение по окружению: в PATH этой машины `python` перехватывается стабом
+WindowsApps (Microsoft Store, выход с кодом 49 без вывода) — рабочий
+интерпретатор `C:\Users\SD\AppData\Local\Python\bin\python.exe` (3.15.2);
+`demo_day26.bat` вызывает его явным путём, в Git Bash задавайте его же.

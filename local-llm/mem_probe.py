@@ -43,7 +43,8 @@ def sys_mem():
     p = subprocess.run(["powershell", "-NoProfile", "-Command", cmd],
                        capture_output=True, text=True, timeout=30)
     t, f, tv, fv = [float(x) for x in p.stdout.split()]
-    return {"used_gb": (t - f) / 1048576.0, "commit_gb": (tv - fv) / 1048576.0}
+    return {"total_gb": t / 1048576.0, "free_gb": f / 1048576.0,
+            "used_gb": (t - f) / 1048576.0, "commit_gb": (tv - fv) / 1048576.0}
 
 
 def probe_model(model):
