@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonCommand xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="500d5f67-4567-404f-a82b-8e73f3393b87">
+  <name>KimiОптимизацияLLM</name>
+  <synonym>
+    <key>ru</key>
+    <value>Оптимизация локальной LLM</value>
+  </synonym>
+  <group>NavigationPanelOrdinary</group>
+  <commandParameterType/>
+  <representation>Auto</representation>
+  <toolTip>
+    <key>ru</key>
+    <value>Открывает бенчмарк оптимизации локальной модели (День 29): матрица вариантов (модель в квантованиях Q4/Q8, меньшая и большая модели, размеры контекстного окна, prompt-шаблоны), прогон на 10 контрольных вопросах с замерами верности, RAM, ток/с и времени до первого токена, детерминированный выбор конфигурации с записью в константу (подхватывают локальный чат и локальный RAG)</value>
+  </toolTip>
+</mdclass:CommonCommand>
