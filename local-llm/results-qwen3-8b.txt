@@ -1,0 +1,130 @@
+размер модели qwen3:8b на диске: 4983.3 МБ
+== ram: RAM во время генерации ==
+пик RSS процессов ollama*: 93.6 МБ (сэмплов: 95)
+VRAM: база 991.0 МБ -> пик 3318.0 МБ (дельта 2327.0 МБ, сэмплов: 95)
+{
+  "wall_s": 96.91,
+  "load_s": 8.86,
+  "eval_count": 600,
+  "tok_per_s": 7.05,
+  "prompt_tokens": 67,
+  "prompt_tok_per_s": 73.76,
+  "done": true,
+  "response_head": "Контекстное окно языковой модели — это ограничение на длину входных данных, которое определяет, сколько токенов (слов или символов) модель может обрабатывать одновременно. При обучении модель учится учитывать зависимости между токенами в пределах этого окна, чтобы понимать смысл предложения или диал"
+}
+== grid: 3 уровня сложности, холодный и тёплый старт ==
+
+-- simple --
+  холодный: wall=47.78s load=5.85s tok/s=7.66 prompt_tok=24
+  тёплый:   wall=40.81s load=0.02s tok/s=7.77
+
+-- middle --
+  холодный: wall=47.07s load=5.59s tok/s=7.78 prompt_tok=67
+  тёплый:   wall=62.56s load=0.01s tok/s=4.97
+
+-- hard --
+  холодный: wall=50.2s load=5.67s tok/s=7.23 prompt_tok=226
+  тёплый:   wall=42.03s load=0.01s tok/s=7.53
+
+{
+  "simple": {
+    "cold": {
+      "wall_s": 47.78,
+      "load_s": 5.85,
+      "eval_count": 300,
+      "tok_per_s": 7.66,
+      "prompt_tokens": 24,
+      "prompt_tok_per_s": 32.37,
+      "done": true,
+      "response_head": ""
+    },
+    "warm": {
+      "wall_s": 40.81,
+      "load_s": 0.02,
+      "eval_count": 300,
+      "tok_per_s": 7.77,
+      "prompt_tokens": 24,
+      "prompt_tok_per_s": 198.27,
+      "done": true,
+      "response_head": "REST API — это архитектурный стиль для создания веб-сервисов, основанный на стандартах"
+    }
+  },
+  "middle": {
+    "cold": {
+      "wall_s": 47.07,
+      "load_s": 5.59,
+      "eval_count": 300,
+      "tok_per_s": 7.78,
+      "prompt_tokens": 67,
+      "prompt_tok_per_s": 77.8,
+      "done": true,
+      "response_head": ""
+    },
+    "warm": {
+      "wall_s": 62.56,
+      "load_s": 0.01,
+      "eval_count": 300,
+      "tok_per_s": 4.97,
+      "prompt_tokens": 67,
+      "prompt_tok_per_s": 532.01,
+      "done": true,
+      "response_head": ""
+    }
+  },
+  "hard": {
+    "cold": {
+      "wall_s": 50.2,
+      "load_s": 5.67,
+      "eval_count": 300,
+      "tok_per_s": 7.23,
+      "prompt_tokens": 226,
+      "prompt_tok_per_s": 229.95,
+      "done": true,
+      "response_head": ""
+    },
+    "warm": {
+      "wall_s": 42.03,
+      "load_s": 0.01,
+      "eval_count": 300,
+      "tok_per_s": 7.53,
+      "prompt_tokens": 226,
+      "prompt_tok_per_s": 1822.29,
+      "done": true,
+      "response_head": ""
+    }
+  }
+}
+== prompt: короткий vs длинный ==
+короткий: prompt_tok=24, обработка промпта: 33.75 tok/s, генерация: 7.99 tok/s
+длинный:  prompt_tok=2050, обработка промпта: 423.45 tok/s, генерация: 5.87 tok/s
+{
+  "short": {
+    "wall_s": 27.09,
+    "load_s": 5.57,
+    "eval_count": 150,
+    "tok_per_s": 7.99,
+    "prompt_tokens": 24,
+    "prompt_tok_per_s": 33.75,
+    "done": true,
+    "response_head": ""
+  },
+  "long": {
+    "wall_s": 32.57,
+    "load_s": 0.02,
+    "eval_count": 150,
+    "tok_per_s": 5.87,
+    "prompt_tokens": 2050,
+    "prompt_tok_per_s": 423.45,
+    "done": true,
+    "response_head": ""
+  }
+}
+== ctx: граница контекста num_ctx ==
+размер | статус | wall_s | tok/s | примечание
+2048 | ok | 35.16 | 7.91 | 
+4096 | ok | 36.55 | 7.6 | 
+8192 | ok | 38.46 | 7.04 | 
+16384 | ok | 39.45 | 6.99 | 
+32768 | ok | 42.94 | 6.36 | 
+65536 | ok | 44.0 | 6.28 | 
+131072 | ok | 34.51 | 6.19 | 

@@ -1,0 +1,128 @@
+размер модели qwen3:14b на диске: 8846.5 МБ
+== ram: RAM во время генерации ==
+пик RSS процессов ollama*: 94.0 МБ (сэмплов: 194)
+VRAM: база 989.0 МБ -> пик 3223.0 МБ (дельта 2234.0 МБ, сэмплов: 194)
+{
+  "wall_s": 201.0,
+  "load_s": 13.86,
+  "eval_count": 600,
+  "tok_per_s": 3.28,
+  "prompt_tokens": 67,
+  "prompt_tok_per_s": 35.73,
+  "done": true,
+  "response_head": ""
+}
+== grid: 3 уровня сложности, холодный и тёплый старт ==
+
+-- simple --
+  холодный: wall=95.11s load=8.58s tok/s=3.45 prompt_tok=24
+  тёплый:   wall=73.69s load=0.01s tok/s=3.5
+
+-- middle --
+  холодный: wall=98.15s load=8.64s tok/s=3.5 prompt_tok=67
+  тёплый:   wall=89.83s load=0.02s tok/s=3.43
+
+-- hard --
+  холодный: wall=99.98s load=8.38s tok/s=3.43 prompt_tok=226
+  тёплый:   wall=92.95s load=0.01s tok/s=3.31
+
+{
+  "simple": {
+    "cold": {
+      "wall_s": 95.11,
+      "load_s": 8.58,
+      "eval_count": 286,
+      "tok_per_s": 3.45,
+      "prompt_tokens": 24,
+      "prompt_tok_per_s": 15.54,
+      "done": true,
+      "response_head": "REST API — это архитектурный стиль, использующий стандартные HTTP-методы для взаимодействия между клиентом и сервером через ресурсы, представленные в виде URI, с целью создания масштабируемых и легковесных веб-сервисов."
+    },
+    "warm": {
+      "wall_s": 73.69,
+      "load_s": 0.01,
+      "eval_count": 250,
+      "tok_per_s": 3.5,
+      "prompt_tokens": 24,
+      "prompt_tok_per_s": 92.6,
+      "done": true,
+      "response_head": "REST API — это архитектурный стиль веб-сервисов, использующий HTTP-методы для взаимодействия между клиентом и сервером, основанный на принципах ресурсов, состояниях и стандартизированном представлении данных (например, JSON или XML)."
+    }
+  },
+  "middle": {
+    "cold": {
+      "wall_s": 98.15,
+      "load_s": 8.64,
+      "eval_count": 300,
+      "tok_per_s": 3.5,
+      "prompt_tokens": 67,
+      "prompt_tok_per_s": 36.55,
+      "done": true,
+      "response_head": ""
+    },
+    "warm": {
+      "wall_s": 89.83,
+      "load_s": 0.02,
+      "eval_count": 300,
+      "tok_per_s": 3.43,
+      "prompt_tokens": 67,
+      "prompt_tok_per_s": 251.58,
+      "done": true,
+      "response_head": "Векторный поиск использует эмбеддинги для оценки семантической близости, тогда как BM25 — статистическую модель, учитывающую частоту слов и позиции. Векторный поиск эффективен для задач, где важна смысловая связь (например,"
+    }
+  },
+  "hard": {
+    "cold": {
+      "wall_s": 99.98,
+      "load_s": 8.38,
+      "eval_count": 300,
+      "tok_per_s": 3.43,
+      "prompt_tokens": 226,
+      "prompt_tok_per_s": 109.34,
+      "done": true,
+      "response_head": ""
+    },
+    "warm": {
+      "wall_s": 92.95,
+      "load_s": 0.01,
+      "eval_count": 300,
+      "tok_per_s": 3.31,
+      "prompt_tokens": 226,
+      "prompt_tok_per_s": 834.77,
+      "done": true,
+      "response_head": ""
+    }
+  }
+}
+== prompt: короткий vs длинный ==
+короткий: prompt_tok=24, обработка промпта: 14.67 tok/s, генерация: 3.58 tok/s
+длинный:  prompt_tok=2050, обработка промпта: 212.08 tok/s, генерация: 2.82 tok/s
+{
+  "short": {
+    "wall_s": 54.52,
+    "load_s": 8.86,
+    "eval_count": 150,
+    "tok_per_s": 3.58,
+    "prompt_tokens": 24,
+    "prompt_tok_per_s": 14.67,
+    "done": true,
+    "response_head": ""
+  },
+  "long": {
+    "wall_s": 64.99,
+    "load_s": 0.01,
+    "eval_count": 150,
+    "tok_per_s": 2.82,
+    "prompt_tokens": 2050,
+    "prompt_tok_per_s": 212.08,
+    "done": true,
+    "response_head": ""
+  }
+}
+== ctx: граница контекста num_ctx ==
+размер | статус | wall_s | tok/s | примечание
+2048 | ok | 74.9 | 3.3 | 
+8192 | ok | 75.76 | 3.26 | 
+16384 | ok | 73.32 | 3.44 | 
+32768 | ok | 75.83 | 3.38 | 
+65536 | ok | 78.93 | 3.25 | 
