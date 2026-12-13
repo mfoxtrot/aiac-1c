@@ -420,6 +420,28 @@
     <dataHistory>Use</dataHistory>
     <fillValue xsi:type="core:UndefinedValue"/>
   </resources>
+  <resources uuid="08ebf747-ab47-4c3f-92f3-1973c102ffb1">
+    <name>ВекторЛокальный</name>
+    <synonym>
+      <key>ru</key>
+      <value>Локальный вектор (JSON)</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers/>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Эмбеддинг чанка локальной моделью Ollama (День 28, 768 измерений); пусто, пока вектор не досчитан. Облачный Вектор не изменяется</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:StringValue">
+      <value></value>
+    </fillValue>
+  </resources>
   <dimensions uuid="91099c01-0e5e-4f17-a702-fc17a878c664">
     <name>Стратегия</name>
     <synonym>
@@ -538,6 +560,30 @@
     <dataHistory>Use</dataHistory>
     <fillValue xsi:type="core:NumberValue">
       <value>0</value>
+    </fillValue>
+  </attributes>
+  <attributes uuid="d6157608-2e69-47cf-bf0d-768d0df5763e">
+    <name>МодельЛокальныхЭмбеддингов</name>
+    <synonym>
+      <key>ru</key>
+      <value>Модель локальных эмбеддингов</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>100</length>
+      </stringQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Локальная модель Ollama, которой досчитан ВекторЛокальный (День 28)</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:StringValue">
+      <value></value>
     </fillValue>
   </attributes>
 </mdclass:InformationRegister>

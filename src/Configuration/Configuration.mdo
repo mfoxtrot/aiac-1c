@@ -57,6 +57,7 @@
   <commonModules>CommonModule.KimiИндексацияСервер</commonModules>
   <commonModules>CommonModule.KimiКонтекстСервер</commonModules>
   <commonModules>CommonModule.KimiЛокальнаяLLMСервер</commonModules>
+  <commonModules>CommonModule.KimiЛокальныйRAGСервер</commonModules>
   <commonModules>CommonModule.KimiМоделиСервер</commonModules>
   <commonModules>CommonModule.KimiПамятьСервер</commonModules>
   <commonModules>CommonModule.KimiПерсонализацияСервер</commonModules>
@@ -73,6 +74,7 @@
   <commonCommands>CommonCommand.KimiRAGЧат</commonCommands>
   <commonCommands>CommonCommand.KimiАгент</commonCommands>
   <commonCommands>CommonCommand.KimiИндексация</commonCommands>
+  <commonCommands>CommonCommand.KimiЛокальныйRAG</commonCommands>
   <commonCommands>CommonCommand.KimiЛокальныйЧат</commonCommands>
   <commonCommands>CommonCommand.KimiМодели</commonCommands>
   <commonCommands>CommonCommand.KimiПланировщик</commonCommands>
@@ -103,6 +105,7 @@
   <dataProcessors>DataProcessor.KimiRAGЧат</dataProcessors>
   <dataProcessors>DataProcessor.KimiАгент</dataProcessors>
   <dataProcessors>DataProcessor.KimiИндексация</dataProcessors>
+  <dataProcessors>DataProcessor.KimiЛокальныйRAG</dataProcessors>
   <dataProcessors>DataProcessor.KimiЛокальныйЧат</dataProcessors>
   <dataProcessors>DataProcessor.KimiМодели</dataProcessors>
   <dataProcessors>DataProcessor.KimiПланировщик</dataProcessors>
