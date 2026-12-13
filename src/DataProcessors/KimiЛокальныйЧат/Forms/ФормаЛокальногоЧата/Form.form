@@ -251,6 +251,7 @@
         <chooseType>true</chooseType>
         <typeDomainEnabled>true</typeDomainEnabled>
         <textEdit>true</textEdit>
+        <editTextUpdate>OnValueChange</editTextUpdate>
       </extInfo>
     </items>
       <items xsi:type="form:FormGroup">
@@ -766,6 +767,7 @@
           <chooseType>true</chooseType>
           <typeDomainEnabled>true</typeDomainEnabled>
           <textEdit>true</textEdit>
+          <editTextUpdate>OnValueChange</editTextUpdate>
         </extInfo>
       </items>
       <items xsi:type="form:FormField">
@@ -819,6 +821,7 @@
           <chooseType>true</chooseType>
           <typeDomainEnabled>true</typeDomainEnabled>
           <textEdit>true</textEdit>
+          <editTextUpdate>OnValueChange</editTextUpdate>
         </extInfo>
       </items>
       <items xsi:type="form:FormGroup">
