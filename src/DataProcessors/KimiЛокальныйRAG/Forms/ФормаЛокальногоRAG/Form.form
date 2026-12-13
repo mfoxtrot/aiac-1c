@@ -1077,7 +1077,7 @@
             <skipOnInput>false</skipOnInput>
             <toolTip>
               <key>ru</key>
-              <value>Сформировать итоговый вывод «когда достаточно локальной модели» по всем прогонам</value>
+              <value>Открыть итоговый вывод «когда достаточно локальной модели» в отдельном окне</value>
             </toolTip>
             <toolTipRepresentation>Button</toolTipRepresentation>
             <extendedTooltip>
@@ -1882,106 +1882,6 @@
           <borderColor xsi:type="core:ColorRef">
             <color>Style.BorderColor</color>
           </borderColor>
-        </items>
-        <items xsi:type="form:FormGroup">
-          <name>ГруппаИтоговыйВывод</name>
-          <id>232</id>
-          <items xsi:type="form:FormField">
-            <name>ВыводСравнения</name>
-            <id>100</id>
-            <visible>true</visible>
-            <enabled>true</enabled>
-            <userVisible>
-              <common>true</common>
-            </userVisible>
-            <dataPath xsi:type="form:DataPath">
-              <segments>ВыводСравнения</segments>
-            </dataPath>
-            <titleLocation>None</titleLocation>
-            <toolTip>
-              <key>ru</key>
-              <value>Детерминированный вывод по результатам прогонов: где достаточно локальной модели</value>
-            </toolTip>
-            <toolTipRepresentation>Button</toolTipRepresentation>
-            <extendedTooltip>
-              <name>ВыводСравненияРасширеннаяПодсказка</name>
-              <id>101</id>
-              <visible>true</visible>
-              <enabled>true</enabled>
-              <userVisible>
-                <common>true</common>
-              </userVisible>
-              <type>Label</type>
-              <autoMaxWidth>true</autoMaxWidth>
-              <autoMaxHeight>true</autoMaxHeight>
-              <extInfo xsi:type="form:LabelDecorationExtInfo">
-                <horizontalAlign>Left</horizontalAlign>
-              </extInfo>
-            </extendedTooltip>
-            <contextMenu>
-              <name>ВыводСравненияКонтекстноеМеню</name>
-              <id>102</id>
-              <visible>true</visible>
-              <enabled>true</enabled>
-              <userVisible>
-                <common>true</common>
-              </userVisible>
-              <autoFill>true</autoFill>
-            </contextMenu>
-            <type>InputField</type>
-            <readOnly>true</readOnly>
-            <editMode>Enter</editMode>
-            <extInfo xsi:type="form:InputFieldExtInfo">
-              <width>100</width>
-              <maxWidth>100</maxWidth>
-              <height>8</height>
-              <horizontalStretch>true</horizontalStretch>
-              <wrap>true</wrap>
-              <multiLine>true</multiLine>
-              <chooseType>true</chooseType>
-              <typeDomainEnabled>true</typeDomainEnabled>
-              <textEdit>true</textEdit>
-            </extInfo>
-          </items>
-          <visible>true</visible>
-          <enabled>true</enabled>
-          <userVisible>
-            <common>true</common>
-          </userVisible>
-          <title>
-            <key>ru</key>
-            <value>Итог: когда достаточно локальной модели</value>
-          </title>
-          <toolTip>
-            <key>ru</key>
-            <value>Итоговая сводка и рекомендация по итогам всех прогонов</value>
-          </toolTip>
-          <toolTipRepresentation>Button</toolTipRepresentation>
-          <extendedTooltip>
-            <name>ГруппаИтоговыйВыводРасширеннаяПодсказка</name>
-            <id>233</id>
-            <visible>true</visible>
-            <enabled>true</enabled>
-            <userVisible>
-              <common>true</common>
-            </userVisible>
-            <type>Label</type>
-            <autoMaxWidth>true</autoMaxWidth>
-            <autoMaxHeight>true</autoMaxHeight>
-            <extInfo xsi:type="form:LabelDecorationExtInfo">
-              <horizontalAlign>Left</horizontalAlign>
-            </extInfo>
-          </extendedTooltip>
-          <type>UsualGroup</type>
-          <extInfo xsi:type="form:UsualGroupExtInfo">
-            <group>Vertical</group>
-            <representation>NormalSeparation</representation>
-            <showLeftMargin>true</showLeftMargin>
-            <united>true</united>
-            <showTitle>true</showTitle>
-            <throughAlign>Auto</throughAlign>
-            <currentRowUse>Auto</currentRowUse>
-          </extInfo>
         </items>
         <items xsi:type="form:FormGroup">
           <name>ГруппаДеталиСтроки</name>

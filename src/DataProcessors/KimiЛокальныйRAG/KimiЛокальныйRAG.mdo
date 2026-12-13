@@ -19,4 +19,12 @@
     </synonym>
     <usePurposes>PersonalComputer</usePurposes>
   </forms>
+  <forms uuid="dab12dc4-9f39-42e4-b3a4-77f9b4af931f">
+    <name>ФормаИтоговогоВывода</name>
+    <synonym>
+      <key>ru</key>
+      <value>Итоговый вывод — локальный RAG</value>
+    </synonym>
+    <usePurposes>PersonalComputer</usePurposes>
+  </forms>
 </mdclass:DataProcessor>
