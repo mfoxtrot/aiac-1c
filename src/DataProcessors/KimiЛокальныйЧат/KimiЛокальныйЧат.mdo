@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:DataProcessor xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="b711ee3b-b239-4f0d-bbfc-f4d47d9108da">
+  <producedTypes>
+    <objectType typeId="5d97d1a4-876c-4497-8cfc-2bdc19df5faa" valueTypeId="15b43508-dbc6-42e0-aab0-8815c8bf446a"/>
+    <managerType typeId="50c0cab5-ae10-4962-9a67-63919f25a708" valueTypeId="4032386e-e136-4cc1-bdef-ea0e5616c13c"/>
+  </producedTypes>
+  <name>KimiЛокальныйЧат</name>
+  <synonym>
+    <key>ru</key>
+    <value>Локальный чат (Ollama)</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <defaultForm>DataProcessor.KimiЛокальныйЧат.Form.ФормаЛокальногоЧата</defaultForm>
+  <forms uuid="63755bf4-44f2-4893-9bb4-124f62288751">
+    <name>ФормаЛокальногоЧата</name>
+    <synonym>
+      <key>ru</key>
+      <value>Локальный чат (Ollama)</value>
+    </synonym>
+    <usePurposes>PersonalComputer</usePurposes>
+  </forms>
+</mdclass:DataProcessor>

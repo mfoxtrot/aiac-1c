@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="0ea8f92a-f39e-4ac0-aaa0-3f13a1548152">
+  <name>KimiЛокальнаяLLMСервер</name>
+  <synonym>
+    <key>ru</key>
+    <value>Локальная LLM Kimi сервер</value>
+  </synonym>
+  <comment>Интеграция локальной LLM (День 27): работа только с локальным Ollama (http://localhost:11434), без облачных моделей. Потоковая генерация /api/chat (stream=true) в фоновом задании через HTTPОтвет.ПолучитьТелоКакПоток() + ЧтениеДанных.ПрочитатьСтроку() (NDJSON); состояние жизненного цикла (загрузка модели, генерация, завершение, отмена, ошибка) хранится в регистре KimiЛокальнаяГенерация. Отмена по флагу формы, ПриЗакрытии и сторожевому таймеру (heartbeat 30 с) закрывает сокет; диагностика отказов (Ollama недоступен, модель не найдена 404, нехватка памяти/runner 500, обрыв посреди ответа без done=true). История локального чата хранится в документе KimiДиалог (СтратегияКонтекста = LOCAL)</comment>
+  <server>true</server>
+  <serverCall>true</serverCall>
+</mdclass:CommonModule>
