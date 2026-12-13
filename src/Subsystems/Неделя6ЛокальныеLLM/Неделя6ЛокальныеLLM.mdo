@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Subsystem xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="b84a3557-e5d8-44e7-8245-d9e62e28628e">
+  <name>Неделя6ЛокальныеLLM</name>
+  <synonym>
+    <key>ru</key>
+    <value>Локальные LLM</value>
+  </synonym>
+  <comment>Шестая неделя курса (День 26 и далее): локальные языковые модели — запуск и бюджет железа (День 26), интеграция локальной LLM (Ollama) в приложение 1С с потоковым выводом, жизненным циклом модели и обработкой отказов (День 27)</comment>
+  <includeInCommandInterface>true</includeInCommandInterface>
+  <content>CommonCommand.KimiЛокальныйЧат</content>
+</mdclass:Subsystem>

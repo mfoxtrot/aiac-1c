@@ -44,6 +44,7 @@
   <subsystems>Subsystem.Неделя3MemoryAndState</subsystems>
   <subsystems>Subsystem.Неделя4MCPиИнтеграции</subsystems>
   <subsystems>Subsystem.Неделя5RAGиПоиск</subsystems>
+  <subsystems>Subsystem.Неделя6ЛокальныеLLM</subsystems>
   <styleItems>StyleItem.KimiЦветМодели</styleItems>
   <styleItems>StyleItem.KimiЦветПользователя</styleItems>
   <commonModules>CommonModule.KimiAPIСервер</commonModules>
@@ -55,6 +56,7 @@
   <commonModules>CommonModule.KimiИнвариантыСервер</commonModules>
   <commonModules>CommonModule.KimiИндексацияСервер</commonModules>
   <commonModules>CommonModule.KimiКонтекстСервер</commonModules>
+  <commonModules>CommonModule.KimiЛокальнаяLLMСервер</commonModules>
   <commonModules>CommonModule.KimiМоделиСервер</commonModules>
   <commonModules>CommonModule.KimiПамятьСервер</commonModules>
   <commonModules>CommonModule.KimiПерсонализацияСервер</commonModules>
@@ -71,6 +73,7 @@
   <commonCommands>CommonCommand.KimiRAGЧат</commonCommands>
   <commonCommands>CommonCommand.KimiАгент</commonCommands>
   <commonCommands>CommonCommand.KimiИндексация</commonCommands>
+  <commonCommands>CommonCommand.KimiЛокальныйЧат</commonCommands>
   <commonCommands>CommonCommand.KimiМодели</commonCommands>
   <commonCommands>CommonCommand.KimiПланировщик</commonCommands>
   <commonCommands>CommonCommand.KimiРассуждение</commonCommands>
@@ -100,6 +103,7 @@
   <dataProcessors>DataProcessor.KimiRAGЧат</dataProcessors>
   <dataProcessors>DataProcessor.KimiАгент</dataProcessors>
   <dataProcessors>DataProcessor.KimiИндексация</dataProcessors>
+  <dataProcessors>DataProcessor.KimiЛокальныйЧат</dataProcessors>
   <dataProcessors>DataProcessor.KimiМодели</dataProcessors>
   <dataProcessors>DataProcessor.KimiПланировщик</dataProcessors>
   <dataProcessors>DataProcessor.KimiРассуждение</dataProcessors>
@@ -109,6 +113,7 @@
   <dataProcessors>DataProcessor.KimiЧат</dataProcessors>
   <informationRegisters>InformationRegister.KimiЖурналПланировщика</informationRegisters>
   <informationRegisters>InformationRegister.KimiИндексДокументов</informationRegisters>
+  <informationRegisters>InformationRegister.KimiЛокальнаяГенерация</informationRegisters>
   <informationRegisters>InformationRegister.РезультатыМоделейKimi</informationRegisters>
   <informationRegisters>InformationRegister.РезультатыРассужденийKimi</informationRegisters>
   <informationRegisters>InformationRegister.РезультатыТемпературыKimi</informationRegisters>
