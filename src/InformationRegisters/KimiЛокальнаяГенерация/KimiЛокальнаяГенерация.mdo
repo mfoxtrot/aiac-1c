@@ -398,9 +398,7 @@
     <maxValue xsi:type="core:UndefinedValue"/>
     <fullTextSearch>Use</fullTextSearch>
     <dataHistory>Use</dataHistory>
-    <fillValue xsi:type="core:BooleanValue">
-      <value>false</value>
-    </fillValue>
+    <fillValue xsi:type="core:UndefinedValue"/>
   </resources>
   <resources uuid="7aa136dd-dd57-4590-a3f2-a87e70a64924">
     <name>ОбрывДляТестаПослеТокенов</name>
