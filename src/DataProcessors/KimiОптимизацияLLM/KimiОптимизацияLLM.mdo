@@ -2,7 +2,7 @@
 <mdclass:DataProcessor xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="f606bb08-a735-43cf-a03a-7560b9ded360">
   <producedTypes>
     <objectType typeId="19e90ef1-3ba6-432e-96b0-386d78d1dcd0" valueTypeId="8b35bd4b-b16d-460e-bd40-12b2299bf4dc"/>
-    <managerType typeId="35314972-8827-4e8e-8f96-4e244db0e61e" valueTypeId="edcc204d-ed98-4f63-a6e6-584e77d98c57"/>
+    <managerType typeId="ebf0b9d6-7884-4164-a3b5-376f6e1f8058" valueTypeId="202b78bf-785a-4e45-8056-3d828e1faf95"/>
   </producedTypes>
   <name>KimiОптимизацияLLM</name>
   <synonym>
