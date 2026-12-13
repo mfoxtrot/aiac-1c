@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonCommand xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="7dc945e0-c85a-42fa-b9d6-cc697d18d82b">
+  <name>KimiЛокальныйRAG</name>
+  <synonym>
+    <key>ru</key>
+    <value>Локальный RAG (Ollama)</value>
+  </synonym>
+  <group>NavigationPanelOrdinary</group>
+  <commandParameterType/>
+  <representation>Auto</representation>
+  <toolTip>
+    <key>ru</key>
+    <value>Открывает полностью локальный RAG (День 28): retrieval по индексу Дня 21 локальными эмбеддингами Ollama / BM25 / гибридом RRF, умещение контекста стратегиями Недели 2, генерация локальной Qwen3 со строгой JSON Schema и валидацией источников и цитат с ретраями, прогон 10 контрольных вопросов и 5 ловушек со сравнением против облачной Kimi</value>
+  </toolTip>
+</mdclass:CommonCommand>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:DataProcessor xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="3f636598-f44c-4c6a-a9c2-807bc628b987">
+  <producedTypes>
+    <objectType typeId="35314972-8827-4e8e-8f96-4e244db0e61e" valueTypeId="edcc204d-ed98-4f63-a6e6-584e77d98c57"/>
+    <managerType typeId="02f6b98c-850b-4978-9eff-84f4d14e9948" valueTypeId="36acc9a1-8799-45ba-9ea9-0db237073e53"/>
+  </producedTypes>
+  <name>KimiЛокальныйRAG</name>
+  <synonym>
+    <key>ru</key>
+    <value>Локальный RAG (Ollama)</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <defaultForm>DataProcessor.KimiЛокальныйRAG.Form.ФормаЛокальногоRAG</defaultForm>
+  <forms uuid="b654d3c0-7483-4a45-9d58-5712b0d4ae5e">
+    <name>ФормаЛокальногоRAG</name>
+    <synonym>
+      <key>ru</key>
+      <value>Локальный RAG (Ollama)</value>
+    </synonym>
+    <usePurposes>PersonalComputer</usePurposes>
+  </forms>
+  <forms uuid="dab12dc4-9f39-42e4-b3a4-77f9b4af931f">
+    <name>ФормаИтоговогоВывода</name>
+    <synonym>
+      <key>ru</key>
+      <value>Итоговый вывод — локальный RAG</value>
+    </synonym>
+    <usePurposes>PersonalComputer</usePurposes>
+  </forms>
+</mdclass:DataProcessor>

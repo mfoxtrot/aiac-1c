@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="8365cafd-e8b4-4f0f-bbad-95cf66bfb084">
+  <name>KimiЛокальныйRAGСервер</name>
+  <synonym>
+    <key>ru</key>
+    <value>Локальный RAG Kimi сервер</value>
+  </synonym>
+  <comment>Локальный RAG (День 28): полностью локальный retrieval по индексу Дня 21 (локальные эмбеддинги Ollama /api/embed в ВекторЛокальный + лексический BM25 / гибрид RRF Дня 23), умещение контекста стратегиями Недели 2 (без урезания / окно / извлекающее сжатие с сохранением дословных цитат), генерация через локальную Qwen3 со строгой JSON Schema (format) и валидацией источников и цитат с ретраями. Облачное сравнение — через конвейер Дня 24 (KimiRAGСервер.ОтветитьСЦитатами), судья — gemini-3.5-flash-lite</comment>
+  <server>true</server>
+  <serverCall>true</serverCall>
+</mdclass:CommonModule>
