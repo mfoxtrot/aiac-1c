@@ -5262,5 +5262,9 @@
     </action>
     <currentRowUse>DontUse</currentRowUse>
   </formCommands>
-  <commandInterface/>
+  <commandInterface>
+    <navigationPanel/>
+    <commandBar/>
+  </commandInterface>
+  <extInfo xsi:type="form:ObjectFormExtInfo"/>
 </form:Form>
