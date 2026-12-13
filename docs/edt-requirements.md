@@ -1136,3 +1136,15 @@ urllib; папка вне `src/`, EDT-проект не затрагиваетс
   (отбор релевантных вопросу предложений/строк) оставляет каждую единицу
   дословной подстрокой исходного чанка; валидацию цитат выполняем против
   ИСХОДНОЙ полной выдачи retrieval (она — надмножество сжатого контекста).
+
+- **Заголовки колонок таблицы в сгенерированном `Form.form` (День 28, повтор Дня 21)**:
+  колонке `FormField` внутри `form:Table` обязательно писать
+  `<showInHeader>true</showInHeader><headerHorizontalAlign>Left</headerHorizontalAlign><showInFooter>false</showInFooter>`
+  сразу после `editMode`/`readOnly` и перед `extInfo` — без `showInHeader` таблица
+  в клиенте показывает строки без шапки. Событие `ПриАктивизацииСтроки` таблицы —
+  `<handlers><event>OnActivateRow</event><name>...</name></handlers>` сразу после
+  `dataPath` таблицы. **Повтор урока Дня 9**: `xml.etree.ElementTree` при записи
+  `Form.form` удаляет `xmlns:core` с корня, даже если `ET.register_namespace`
+  вызван, потому что `core:` встречается только внутри значения атрибута
+  `xsi:type="core:ColorRef"` — после любой сериализации проверять наличие
+  `xmlns:core` в первой строке, если в файле есть `core:`.
