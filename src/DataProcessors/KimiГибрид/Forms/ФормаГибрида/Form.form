@@ -2695,6 +2695,23 @@
       <common>true</common>
     </edit>
   </attributes>
+  <attributes>
+    <name>ОфлайнПрогонАктивен</name>
+    <title>
+      <key>ru</key>
+      <value>Офлайн-прогон активен</value>
+    </title>
+    <id>151</id>
+    <valueType>
+      <types>Boolean</types>
+    </valueType>
+    <view>
+      <common>true</common>
+    </view>
+    <edit>
+      <common>true</common>
+    </edit>
+  </attributes>
   <formCommands>
     <name>ПроверитьКонтур</name>
     <title>
