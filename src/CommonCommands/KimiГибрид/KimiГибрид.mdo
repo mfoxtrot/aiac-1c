@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonCommand xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="5b863a17-6fcc-4661-a07c-fcfe89c0fded">
+  <name>KimiГибрид</name>
+  <synonym>
+    <key>ru</key>
+    <value>Гибрид: локально + облако</value>
+  </synonym>
+  <group>NavigationPanelOrdinary</group>
+  <commandParameterType/>
+  <representation>Auto</representation>
+  <toolTip>
+    <key>ru</key>
+    <value>Открывает гибридный контур (День 30): кодовые правила переключения между локальной Ollama и облачной Kimi (сначала локально → проверка результата кодом → эскалация в облако), безусловная защита приватных данных, офлайн-режим и отчёт по 20 контрольным запросам (доля локальных, экономия, данные на устройстве)</value>
+  </toolTip>
+</mdclass:CommonCommand>

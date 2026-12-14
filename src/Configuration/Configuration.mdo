@@ -53,6 +53,7 @@
   <commonModules>CommonModule.KimiRAGСервер</commonModules>
   <commonModules>CommonModule.KimiАгентИнструменты</commonModules>
   <commonModules>CommonModule.KimiАгентСервер</commonModules>
+  <commonModules>CommonModule.KimiГибридСервер</commonModules>
   <commonModules>CommonModule.KimiИнвариантыСервер</commonModules>
   <commonModules>CommonModule.KimiИндексацияСервер</commonModules>
   <commonModules>CommonModule.KimiКонтекстСервер</commonModules>
@@ -71,14 +72,15 @@
   <commonModules>CommonModule.KimiЭмбеддингиСервер</commonModules>
   <scheduledJobs>ScheduledJob.KimiПланировщикСборДанных</scheduledJobs>
   <scheduledJobs>ScheduledJob.KimiПланировщикСборОтчета</scheduledJobs>
-  <commonCommands>CommonCommand.KimiОптимизацияLLM</commonCommands>
   <commonCommands>CommonCommand.KimiRAG</commonCommands>
   <commonCommands>CommonCommand.KimiRAGЧат</commonCommands>
   <commonCommands>CommonCommand.KimiАгент</commonCommands>
+  <commonCommands>CommonCommand.KimiГибрид</commonCommands>
   <commonCommands>CommonCommand.KimiИндексация</commonCommands>
   <commonCommands>CommonCommand.KimiЛокальныйRAG</commonCommands>
   <commonCommands>CommonCommand.KimiЛокальныйЧат</commonCommands>
   <commonCommands>CommonCommand.KimiМодели</commonCommands>
+  <commonCommands>CommonCommand.KimiОптимизацияLLM</commonCommands>
   <commonCommands>CommonCommand.KimiПланировщик</commonCommands>
   <commonCommands>CommonCommand.KimiРассуждение</commonCommands>
   <commonCommands>CommonCommand.KimiРеранкинг</commonCommands>
@@ -104,14 +106,15 @@
   <enums>Enum.KimiУсилиеРассуждения</enums>
   <reports>Report.KimiИтогиМоделей</reports>
   <reports>Report.KimiРезультатыРассуждений</reports>
-  <dataProcessors>DataProcessor.KimiОптимизацияLLM</dataProcessors>
   <dataProcessors>DataProcessor.KimiRAG</dataProcessors>
   <dataProcessors>DataProcessor.KimiRAGЧат</dataProcessors>
   <dataProcessors>DataProcessor.KimiАгент</dataProcessors>
+  <dataProcessors>DataProcessor.KimiГибрид</dataProcessors>
   <dataProcessors>DataProcessor.KimiИндексация</dataProcessors>
   <dataProcessors>DataProcessor.KimiЛокальныйRAG</dataProcessors>
   <dataProcessors>DataProcessor.KimiЛокальныйЧат</dataProcessors>
   <dataProcessors>DataProcessor.KimiМодели</dataProcessors>
+  <dataProcessors>DataProcessor.KimiОптимизацияLLM</dataProcessors>
   <dataProcessors>DataProcessor.KimiПланировщик</dataProcessors>
   <dataProcessors>DataProcessor.KimiРассуждение</dataProcessors>
   <dataProcessors>DataProcessor.KimiРеранкинг</dataProcessors>
