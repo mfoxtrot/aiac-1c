@@ -1175,6 +1175,66 @@
       <textEdit>true</textEdit>
     </extInfo>
   </items>
+  <items xsi:type="form:FormField">
+    <name>ТекущийВопросПросмотр</name>
+    <id>153</id>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <userVisible>
+      <common>true</common>
+    </userVisible>
+    <dataPath xsi:type="form:DataPath">
+      <segments>ТекущийВопросПросмотр</segments>
+    </dataPath>
+    <title>
+      <key>ru</key>
+      <value>Текущий вопрос (во время прогона — текущий шаг, при выборе строки — выбранный вопрос)</value>
+    </title>
+    <titleLocation>Top</titleLocation>
+    <toolTip>
+      <key>ru</key>
+      <value>Полный текст вопроса текущего шага прогона или выбранной в таблице строки</value>
+    </toolTip>
+    <toolTipRepresentation>Button</toolTipRepresentation>
+    <extendedTooltip>
+      <name>ТекущийВопросПросмотрРасширеннаяПодсказка</name>
+      <id>154</id>
+      <visible>true</visible>
+      <enabled>true</enabled>
+      <userVisible>
+        <common>true</common>
+      </userVisible>
+      <type>Label</type>
+      <autoMaxWidth>true</autoMaxWidth>
+      <autoMaxHeight>true</autoMaxHeight>
+      <extInfo xsi:type="form:LabelDecorationExtInfo">
+        <horizontalAlign>Left</horizontalAlign>
+      </extInfo>
+    </extendedTooltip>
+    <contextMenu>
+      <name>ТекущийВопросПросмотрКонтекстноеМеню</name>
+      <id>155</id>
+      <visible>true</visible>
+      <enabled>true</enabled>
+      <userVisible>
+        <common>true</common>
+      </userVisible>
+      <autoFill>true</autoFill>
+    </contextMenu>
+    <type>InputField</type>
+    <readOnly>true</readOnly>
+    <editMode>Enter</editMode>
+    <extInfo xsi:type="form:InputFieldExtInfo">
+      <width>105</width>
+      <height>2</height>
+      <horizontalStretch>true</horizontalStretch>
+      <wrap>true</wrap>
+      <multiLine>true</multiLine>
+      <chooseType>true</chooseType>
+      <typeDomainEnabled>true</typeDomainEnabled>
+      <textEdit>true</textEdit>
+    </extInfo>
+  </items>
   <items xsi:type="form:Table">
     <name>РезультатыПрогона</name>
     <id>85</id>
@@ -1349,7 +1409,7 @@
       <headerHorizontalAlign>Left</headerHorizontalAlign>
       <showInFooter>false</showInFooter>
       <extInfo xsi:type="form:InputFieldExtInfo">
-        <width>45</width>
+        <width>55</width>
         <autoMaxHeight>true</autoMaxHeight>
         <chooseType>true</chooseType>
         <typeDomainEnabled>true</typeDomainEnabled>
@@ -1507,7 +1567,7 @@
       <headerHorizontalAlign>Left</headerHorizontalAlign>
       <showInFooter>false</showInFooter>
       <extInfo xsi:type="form:InputFieldExtInfo">
-        <width>35</width>
+        <width>28</width>
         <autoMaxHeight>true</autoMaxHeight>
         <chooseType>true</chooseType>
         <typeDomainEnabled>true</typeDomainEnabled>
@@ -2704,6 +2764,24 @@
     <id>151</id>
     <valueType>
       <types>Boolean</types>
+    </valueType>
+    <view>
+      <common>true</common>
+    </view>
+    <edit>
+      <common>true</common>
+    </edit>
+  </attributes>
+  <attributes>
+    <name>ТекущийВопросПросмотр</name>
+    <title>
+      <key>ru</key>
+      <value>Текущий вопрос</value>
+    </title>
+    <id>152</id>
+    <valueType>
+      <types>String</types>
+      <stringQualifiers/>
     </valueType>
     <view>
       <common>true</common>
