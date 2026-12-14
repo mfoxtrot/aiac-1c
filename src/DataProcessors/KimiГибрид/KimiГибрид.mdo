@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:DataProcessor xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="a1b288a8-2808-4bd5-a2c8-619e8ce964f1">
+  <producedTypes>
+    <objectType typeId="c882ff9a-5321-48e3-9e37-05278e606a1a" valueTypeId="2e84c9e6-2c96-4f34-a59d-4a97f848aa98"/>
+    <managerType typeId="53ca3aec-e90c-41e7-8074-50628fe85d40" valueTypeId="8e1c37f4-6a83-4570-9422-dab6e0a3ab0c"/>
+  </producedTypes>
+  <name>KimiГибрид</name>
+  <synonym>
+    <key>ru</key>
+    <value>Гибрид: локально + облако</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <defaultForm>DataProcessor.KimiГибрид.Form.ФормаГибрида</defaultForm>
+  <forms uuid="487da7c3-b429-409a-90e2-31ba81b6467a">
+    <name>ФормаГибрида</name>
+    <synonym>
+      <key>ru</key>
+      <value>Гибрид: локально + облако</value>
+    </synonym>
+    <usePurposes>PersonalComputer</usePurposes>
+  </forms>
+  <forms uuid="b31295a5-f6a5-45f0-898a-258f07e274c9">
+    <name>ФормаОтчетаГибрида</name>
+    <synonym>
+      <key>ru</key>
+      <value>Отчёт гибридного контура</value>
+    </synonym>
+    <usePurposes>PersonalComputer</usePurposes>
+  </forms>
+</mdclass:DataProcessor>

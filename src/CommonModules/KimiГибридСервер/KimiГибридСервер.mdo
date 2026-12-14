@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="0ab13b3c-3719-4da8-8d85-54e8c51aaed0">
+  <name>KimiГибридСервер</name>
+  <synonym>
+    <key>ru</key>
+    <value>Гибрид локально + облако (сервер)</value>
+  </synonym>
+  <comment>Гибридный контур (День 30): кодовые правила маршрутизации «сначала локально → проверка результата кодом → эскалация в облако», безусловная блокировка облака для приватных данных, офлайн-режим (только локальная модель), реестр 20 контрольных запросов разной сложности и детерминированный отчёт (доля локальных, экономия против облака, данные, оставшиеся на устройстве)</comment>
+  <server>true</server>
+  <serverCall>true</serverCall>
+</mdclass:CommonModule>
