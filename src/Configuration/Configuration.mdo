@@ -59,6 +59,7 @@
   <commonModules>CommonModule.KimiЛокальнаяLLMСервер</commonModules>
   <commonModules>CommonModule.KimiЛокальныйRAGСервер</commonModules>
   <commonModules>CommonModule.KimiМоделиСервер</commonModules>
+  <commonModules>CommonModule.KimiОптимизацияLLMСервер</commonModules>
   <commonModules>CommonModule.KimiПамятьСервер</commonModules>
   <commonModules>CommonModule.KimiПерсонализацияСервер</commonModules>
   <commonModules>CommonModule.KimiПланировщикСервер</commonModules>
@@ -70,6 +71,7 @@
   <commonModules>CommonModule.KimiЭмбеддингиСервер</commonModules>
   <scheduledJobs>ScheduledJob.KimiПланировщикСборДанных</scheduledJobs>
   <scheduledJobs>ScheduledJob.KimiПланировщикСборОтчета</scheduledJobs>
+  <commonCommands>CommonCommand.KimiОптимизацияLLM</commonCommands>
   <commonCommands>CommonCommand.KimiRAG</commonCommands>
   <commonCommands>CommonCommand.KimiRAGЧат</commonCommands>
   <commonCommands>CommonCommand.KimiАгент</commonCommands>
@@ -85,6 +87,7 @@
   <commonCommands>CommonCommand.KimiЧат</commonCommands>
   <constants>Constant.GeminiApiKey</constants>
   <constants>Constant.KimiApiKey</constants>
+  <constants>Constant.KimiЛокальнаяLLMКонфигурация</constants>
   <constants>Constant.McpСерверАдрес</constants>
   <constants>Constant.McpТокен</constants>
   <catalogs>Catalog.KimiMCPSерверы</catalogs>
@@ -101,6 +104,7 @@
   <enums>Enum.KimiУсилиеРассуждения</enums>
   <reports>Report.KimiИтогиМоделей</reports>
   <reports>Report.KimiРезультатыРассуждений</reports>
+  <dataProcessors>DataProcessor.KimiОптимизацияLLM</dataProcessors>
   <dataProcessors>DataProcessor.KimiRAG</dataProcessors>
   <dataProcessors>DataProcessor.KimiRAGЧат</dataProcessors>
   <dataProcessors>DataProcessor.KimiАгент</dataProcessors>

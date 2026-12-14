@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="c4195892-73c5-4f45-81cc-edc19f5b59d1">
+  <name>KimiОптимизацияLLMСервер</name>
+  <synonym>
+    <key>ru</key>
+    <value>Оптимизация локальной LLM Kimi сервер</value>
+  </synonym>
+  <comment>Оптимизация локальной модели под RAG-кейс (День 29): матрица вариантов (одна модель в квантованиях Q4/Q8, меньшая и большая модели в одном квантовании, размеры контекстного окна, prompt-шаблоны), замеры на 10 контрольных вопросах Дня 28 (верность судьёй gemini-3.5-flash-lite, RAM по /api/ps, ток/с из eval_duration, TTFT до первого токена потока), детерминированный выбор конфигурации и её фиксация в константе KimiЛокальнаяLLMКонфигурация (подхватывают локальный чат День 27 и локальный RAG День 28)</comment>
+  <server>true</server>
+  <serverCall>true</serverCall>
+</mdclass:CommonModule>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Constant xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="294f5a18-2688-4030-a878-db4cc952fc18">
+  <producedTypes>
+    <managerType typeId="aff97fce-1039-4ee6-8415-e882541f1c5e" valueTypeId="4f8dce4c-b39c-4ada-b3fa-f1e7ee0d2dcb"/>
+    <valueManagerType typeId="4766bef7-cb6f-4938-9917-46010749a9da" valueTypeId="b8488809-3da8-4c59-81b9-616c29bdae02"/>
+    <valueKeyType typeId="7f6ef680-24c2-47ce-a7d0-20ac0dd9db32" valueTypeId="42b82b91-3d5b-4f47-adb7-76b989b3e5cc"/>
+  </producedTypes>
+  <name>KimiЛокальнаяLLMКонфигурация</name>
+  <synonym>
+    <key>ru</key>
+    <value>Конфигурация локальной LLM (выбор Дня 29)</value>
+  </synonym>
+  <type>
+    <types>String</types>
+    <stringQualifiers/>
+  </type>
+  <useStandardCommands>true</useStandardCommands>
+  <toolTip>
+    <key>ru</key>
+    <value>JSON выбранной бенчмарком Дня 29 конфигурации локальной модели, например {"Модель":"qwen3:4b","Квантование":"Q4_K_M","ОкноКонтекста":4096,"Шаблон":"Базовый"}. Записывается кнопкой «Записать конфигурацию» на форме «Оптимизация локальной LLM»; локальный чат (День 27) и локальный RAG (День 28) подхватывают модель, окно контекста и шаблон промпта из этой константы как умолчания.</value>
+  </toolTip>
+  <minValue xsi:type="core:UndefinedValue"/>
+  <maxValue xsi:type="core:UndefinedValue"/>
+  <dataLockControlMode>Managed</dataLockControlMode>
+</mdclass:Constant>

@@ -9,4 +9,5 @@
   <includeInCommandInterface>true</includeInCommandInterface>
   <content>CommonCommand.KimiЛокальныйЧат</content>
   <content>CommonCommand.KimiЛокальныйRAG</content>
+  <content>CommonCommand.KimiОптимизацияLLM</content>
 </mdclass:Subsystem>

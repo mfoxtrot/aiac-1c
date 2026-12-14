@@ -291,6 +291,32 @@
       <value>0</value>
     </fillValue>
   </resources>
+  <resources uuid="0ef55485-a02e-4b2d-bf45-b2fa3bbf3ce7">
+    <name>ВремяДоПервогоТокенаМс</name>
+    <synonym>
+      <key>ru</key>
+      <value>Время до первого токена, мс</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>12</precision>
+        <scale>0</scale>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Метрика TTFT бенчмарка Дня 29: момент первого непустого чанка текста (thinking/content) минус момент начала чтения потока после HTTP-заголовков; 0 — не зафиксировано</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+    <fillValue xsi:type="core:NumberValue">
+      <value>0</value>
+    </fillValue>
+  </resources>
   <resources uuid="112b52a1-f97c-4b3b-9ddb-659f5fede8a9">
     <name>ВремяВсегоМс</name>
     <synonym>
